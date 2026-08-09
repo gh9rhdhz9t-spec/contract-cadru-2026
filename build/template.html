@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contractul-cadru cu cele 74 de modificări</title>
+<style>
+/* rectangles throughout — including the corners browsers give buttons and inputs */
+*,*::before,*::after,input,button,select,textarea{border-radius:0}
+
+:root{
+  --bg:#FBFBFA; --ink:#16181D; --mut:#6B7280; --line:#E3E3E1;
+  --red:#C8102E;            /* culoarea antetului din tabelul comparativ */
+  --redInk:#C8102E; --redSoft:rgba(200,16,46,.10);
+  --greenInk:#0E7A4A; --greenSoft:rgba(14,122,74,.11);
+  --grey:#F2F2F2;           /* fundalul rândurilor „Nota de fundamentare" */
+  --card:#FFFFFF; --amber:#B45309;
+  --serif:Georgia,'Iowan Old Style','Times New Roman',Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(16,18,24,.05),0 8px 30px rgba(16,18,24,.06);
+  --blkShadow:7px 7px 0 rgba(16,18,24,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F12; --ink:#E9EAEC; --mut:#9AA0A8; --line:#25272C;
+    --redInk:#FF6076; --redSoft:rgba(255,96,118,.14);
+    --greenInk:#42D98C; --greenSoft:rgba(66,217,140,.14);
+    --grey:#191B1F; --card:#141619; --amber:#E0A040;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+    --blkShadow:7px 7px 0 rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0F12; --ink:#E9EAEC; --mut:#9AA0A8; --line:#25272C;
+  --redInk:#FF6076; --redSoft:rgba(255,96,118,.14);
+  --greenInk:#42D98C; --greenSoft:rgba(66,217,140,.14);
+  --grey:#191B1F; --card:#141619; --amber:#E0A040;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+  --blkShadow:7px 7px 0 rgba(0,0,0,.5);
+}
+:root[data-theme="light"]{
+  --bg:#FBFBFA; --ink:#16181D; --mut:#6B7280; --line:#E3E3E1;
+  --redInk:#C8102E; --redSoft:rgba(200,16,46,.10);
+  --greenInk:#0E7A4A; --greenSoft:rgba(14,122,74,.11);
+  --grey:#F2F2F2; --card:#FFFFFF; --amber:#B45309;
+  --shadow:0 1px 2px rgba(16,18,24,.05),0 8px 30px rgba(16,18,24,.06);
+  --blkShadow:7px 7px 0 rgba(16,18,24,.10);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+p{margin:0}
+
+/* ══════════════ INTRO ══════════════ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(56px,7vh,80px) 0 clamp(28px,4vh,44px)}
+.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--redInk);font-weight:700}
+.intro h1{font-size:36px;max-width:20ch;margin-bottom:0;line-height:1.18}
+.intro h1 em{font-style:normal;color:var(--redInk)}
+.isub{font-family:var(--serif);font-size:clamp(13px,1.05vw,14.8px);line-height:1.6;
+  max-width:46ch;color:var(--mut)}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(28px,4vw,72px);align-items:center}
+.icol{display:flex;flex-direction:column;gap:clamp(9px,1.4vh,16px);min-width:0}
+.inote{font-size:12px;line-height:1.55;color:var(--mut);max-width:58ch}
+.tkick{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);
+  font-weight:700;margin-bottom:2px}
+.statline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{padding:clamp(12px,1.6vh,18px) clamp(12px,1.2vw,18px);border:1px solid var(--line);
+  background:var(--card);box-shadow:inset 4px 0 0 var(--ink)}
+.stat.add{box-shadow:inset 4px 0 0 var(--greenInk)}
+.stat.mod{box-shadow:inset 4px 0 0 var(--amber)}
+.stat.cut{box-shadow:inset 4px 0 0 var(--redInk)}
+.stat .n{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat .l{font-size:11px;color:var(--mut);margin-top:7px}
+.stat.add .n{color:var(--greenInk)} .stat.cut .n{color:var(--redInk)} .stat.mod .n{color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{display:flex;align-items:center;gap:9px;padding:9px 13px;
+  border:1px solid var(--line);font-size:12px;line-height:1.3;
+  background:var(--card);color:var(--mut)}
+.lg i{width:10px;height:10px;flex:none}
+.lg.a i{background:var(--greenInk)} .lg.c i{background:var(--redInk)} .lg.m i{background:var(--amber)}
+.startbtn{margin-top:4px;align-self:flex-start;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:13px 20px;cursor:pointer;box-shadow:var(--blkShadow)}
+.startbtn:hover{background:var(--grey)}
+
+/* ══════════════ THE DOCUMENT ══════════════ */
+.docwrap{max-width:760px;margin:0 auto;padding:0 28px 120px;position:relative}
+.dochead{padding:clamp(70px,10vh,110px) 0 36px;border-bottom:1px solid var(--line);margin-bottom:52px}
+.dochead h2{font-size:clamp(26px,4vw,40px);max-width:22ch;margin-bottom:16px}
+.dochead p{font-family:var(--serif);font-size:16px;line-height:1.62;color:var(--mut);max-width:62ch}
+
+.dcol{font-family:var(--serif);font-size:17px;line-height:1.75}
+.dcol p{margin:0 0 13px;color:var(--ink);opacity:.9}
+/* the headings step up from the body text, with room to breathe */
+.dcol p.cap{font-family:var(--sans);font-weight:700;font-size:1.5em;line-height:1.25;
+  letter-spacing:-.02em;color:var(--redInk);opacity:1;
+  margin:58px -18px 8px;padding:16px 18px;background:var(--redSoft);
+  box-shadow:inset 4px 0 0 var(--redInk)}
+.dcol p.sec{font-family:var(--sans);font-weight:700;font-size:1.18em;line-height:1.35;
+  letter-spacing:-.01em;opacity:1;margin:34px -18px 16px;padding:12px 18px;
+  background:var(--grey);box-shadow:inset 4px 0 0 var(--mut)}
+.dcol p.art{font-family:var(--sans);font-weight:700;font-size:1.06em;opacity:1;
+  margin:30px 0 12px;letter-spacing:-.01em}
+/* headings that follow one another shouldn't stack their margins */
+.dcol p.cap + p.sec{margin-top:16px}
+.dcol p.sec + p.art,.dcol p.cap + p.art{margin-top:16px}
+
+/* which layer a block belongs to, set vertically along its left edge */
+.vtag{position:absolute;right:calc(100% + 9px);top:1px;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--sans);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;color:var(--acc);opacity:.7;white-space:nowrap;pointer-events:none}
+@media (max-width:1300px){ .vtag{display:none} }
+
+/* ---------- the blocks ---------- */
+.blk{}
+.blk.on{box-shadow:inset 4px 0 0 var(--acc),var(--blkShadow)}
+.tgt{padding:24px 28px;margin:0 0 16px;--acc:var(--redInk);position:relative}
+.tgt.lit{background-color:var(--redSoft);box-shadow:inset 4px 0 0 var(--acc),var(--blkShadow)}
+.tgt.litm{background-color:color-mix(in srgb,var(--amber) 9%,transparent);--acc:var(--amber);
+  box-shadow:inset 4px 0 0 var(--acc),var(--blkShadow)}
+.tgt.dim{opacity:.6}
+.tlab{display:flex;align-items:center;gap:9px;margin-bottom:12px;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:700;color:var(--redInk)}
+.tgt>.strike{display:block;
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0,transparent calc(var(--sy) - 1.2px),
+    var(--redInk) calc(var(--sy) - 1.2px),var(--redInk) calc(var(--sy) + 1.2px),
+    transparent calc(var(--sy) + 1.2px),transparent var(--lh));
+  background-repeat:no-repeat;background-size:100% 100%}
+
+/* inline redline: only the words that actually change */
+.tgt del{text-decoration:none;color:var(--redInk);opacity:.66;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:linear-gradient(to bottom,transparent 44%,
+    var(--redInk) 44%,var(--redInk) 56%,transparent 56%);
+  background-repeat:no-repeat;background-size:100% 100%}
+.tgt ins{text-decoration:none;color:var(--greenInk);font-weight:600;
+  background-color:color-mix(in srgb,var(--greenInk) 14%,transparent);
+  box-shadow:0 1.5px 0 var(--greenInk)}
+
+.sig{width:16px;height:16px;background:var(--acc);color:#fff;flex:none;
+  display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:0;
+  font-family:var(--sans)}
+
+.ins{margin:0 0 16px}
+.insin{position:relative;padding:24px 28px;background-color:var(--greenSoft);--acc:var(--greenInk)}
+.insin p{opacity:1;margin:0}
+.ins .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:700;color:var(--greenInk);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.ins.isCut .insin{background-color:var(--redSoft);--acc:var(--redInk)}
+.ins.isCut .lab{color:var(--redInk)}
+
+.chgtag{float:right;margin:2px 0 10px 16px;font-family:var(--sans);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--grey);
+  padding:6px 10px;cursor:pointer;white-space:nowrap}
+.chgtag:hover{color:#fff;background:var(--redInk)}
+
+/* the motivation, as a plain margin note */
+.chgwrap{position:relative}
+.docnote{position:absolute;right:calc(100% + 44px);top:4px;width:clamp(210px,19vw,330px);
+  font-family:var(--serif);font-size:13.2px;line-height:1.68;color:var(--mut)}
+.docnote .dlab{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:11px}
+/* a note pushed down to clear the one above points back at its own paragraph */
+.docnote.moved::before{content:"";position:absolute;right:-20px;top:calc(-1 * var(--lift,0px));
+  width:1px;height:var(--lift,0px);background:var(--line)}
+.docnote.moved::after{content:"↗";position:absolute;right:-26px;
+  top:calc(-1 * var(--lift,0px) - 9px);font-size:12px;line-height:1;color:var(--mut)}
+@media (max-width:1300px){
+  .docnote{position:static;width:auto;margin:0 0 16px;padding-left:15px;
+    box-shadow:inset 2px 0 0 var(--line)}
+}
+
+/* ══════════════ CHROME ══════════════ */
+.hud{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.hud i{display:block;height:100%;background:var(--redInk);width:100%;
+  transform:scaleX(var(--prog,0));transform-origin:left;will-change:transform}
+
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:35;
+  opacity:0;transition:opacity .3s;cursor:pointer}
+.rail.on{opacity:1}
+.rail canvas{display:block;opacity:.34;transition:opacity .3s ease}
+.rail:hover canvas{opacity:.95}
+.mapcur{position:absolute;left:-5px;right:-5px;height:2px;background:var(--ink);
+  opacity:.55;pointer-events:none;top:0;transform:translateY(var(--my,0px));transition:opacity .3s}
+.rail:hover .mapcur{opacity:1}
+.maphover{position:absolute;left:-7px;right:-7px;height:1px;background:var(--ink);
+  opacity:0;pointer-events:none;top:0;transform:translateY(var(--hy,0px));transition:opacity .15s}
+.rail:hover .maphover{opacity:.5}
+.maptip{position:absolute;right:calc(100% + 12px);top:0;
+  transform:translateY(calc(var(--hy,0px) - 50%));
+  background:var(--card);border:1px solid var(--line);padding:8px 12px;
+  font-size:11.5px;line-height:1.45;white-space:nowrap;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .15s}
+.rail:hover .maptip{opacity:1}
+.maptip b{font-weight:700}
+.maptip i{font-style:normal;color:var(--mut)}
+.maptip .k{display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:1px}
+
+.navbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:36;
+  display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);
+  padding:8px 10px;box-shadow:var(--shadow);opacity:0;transition:opacity .3s;
+  pointer-events:none}
+.navbar.on{opacity:1;pointer-events:auto}
+.navbar button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:10px 16px;cursor:pointer;white-space:nowrap}
+.navbar button:hover{background:var(--grey)}
+.navbar .pos{font-size:12px;color:var(--mut);padding:0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.navbar #btop,.navbar #bbot{font-size:15px;line-height:1;padding:10px 13px}
+.seg{display:flex;align-items:center;gap:2px;padding-left:6px}
+.seg b{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:5px}
+.seg button{padding:8px 11px;border:1px solid var(--line);font-size:12px;font-weight:700}
+.seg button.on{background:var(--redInk);border-color:var(--redInk);color:#fff}
+#artin{font:inherit;font-size:12px;padding:8px 10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);width:74px;
+  font-variant-numeric:tabular-nums}
+#artin:focus{outline:none;border-color:var(--redInk)}
+#artin.miss{border-color:var(--redInk);background:var(--redSoft)}
+.pagelink{position:fixed;left:13px;top:13px;z-index:50;text-decoration:none;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:9px 15px;box-shadow:var(--shadow)}
+.pagelink:hover{background:var(--grey)}
+
+/* Four pages: two acts, each read either as the proposed changes or as its own history.
+   The act is the outer choice, the reading the inner one. */
+/* Both rows share one two-column lattice, so the four cells line up as a block rather
+   than each row sizing itself to its own words. */
+.pagenav{position:fixed;left:13px;top:13px;z-index:50;display:inline-grid;
+  grid-template-columns:auto auto;row-gap:5px;column-gap:0}
+.pnrow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+@supports not (grid-template-columns:subgrid){ .pnrow{grid-template-columns:1fr 1fr} }
+.pnrow a{text-decoration:none;color:var(--ink);font-family:var(--sans);font-weight:700;
+  padding:8px 13px;font-size:12px;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;text-align:center}
+.pnrow a:hover{background:var(--grey)}
+.pnrow a.cur{background:var(--redInk);color:#fff}
+.pnrow.sub a{font-weight:600;font-size:11px;letter-spacing:.02em;padding:6px 12px;
+  color:var(--mut)}
+.pnrow.sub a.cur{background:var(--ink);color:var(--bg)}
+@media (max-width:900px){ .pagenav{position:static;margin:10px 0 0 13px} }
+.themeToggle{position:fixed;right:13px;top:13px;z-index:50;width:34px;height:34px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow)}
+
+/* ══════════════ OUTRO ══════════════ */
+section.sec{padding:clamp(70px,11vh,130px) 0;border-top:1px solid var(--line)}
+.sechead{margin-bottom:44px}
+.sechead h2{font-size:clamp(27px,4.4vw,44px);max-width:20ch}
+.sechead .sub{margin-top:16px;font-family:var(--serif);font-size:17px;line-height:1.62;color:var(--mut);max-width:64ch}
+.tlist{display:flex;flex-direction:column;gap:5px}
+/* the norme touch 39 of their 51 annexes — too many for a stacked list to fit one
+   screen, so that column becomes a dense grid of chips */
+.tlist.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+  gap:5px;align-content:start}
+.tlist.agrid .theme{grid-template-columns:1fr;padding:7px 10px;box-shadow:inset 3px 0 0 var(--tc)}
+.tlist.agrid .theme h3{font-size:12px;white-space:nowrap}
+.tlist.agrid .theme .cnt{font-size:10.5px}
+.theme{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:baseline;
+  background:var(--card);border:1px solid var(--line);padding:clamp(7px,1vh,11px) 15px;box-shadow:inset 4px 0 0 var(--tc);cursor:pointer}
+.theme:hover{background:var(--grey)}
+.theme h3{font-size:13.5px;letter-spacing:-.01em}
+.theme .cnt{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.theme p{grid-column:1/-1;font-size:11.5px;line-height:1.45;color:var(--mut);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.idx{width:100%;border-collapse:collapse;font-size:13.5px}
+table.idx th{text-align:left;padding:17px 20px;background:var(--red);color:#fff;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+table.idx td{padding:17px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+table.idx tr{cursor:pointer}
+table.idx tr:hover td{background:var(--grey)}
+table.idx td.n{font-variant-numeric:tabular-nums;color:var(--redInk);font-weight:700;width:40px}
+table.idx td.k{width:104px}
+table.idx td.w{font-weight:600}
+table.idx td.d{color:var(--mut);font-family:var(--serif);line-height:1.55}
+.kp{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:7px 11px;
+  white-space:nowrap;display:inline-block}
+.kp.add{color:var(--greenInk);background:var(--greenSoft)}
+.kp.cut{color:var(--redInk);background:var(--redSoft)}
+.kp.mod{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line)}
+.foot{padding:52px 0 110px;color:var(--mut);font-size:13px;line-height:1.75;border-top:1px solid var(--line)}
+.foot b{color:var(--ink)}
+
+/* shorter desktop windows: trade description lines for fit, so the opening still
+   lands within one screen */
+@media (min-width:1001px) and (max-height:760px){
+  .intro{padding:40px 0 18px}
+  .tlist{gap:4px}
+  .theme{padding:6px 14px}
+  .theme p{-webkit-line-clamp:1}
+  .inote{display:none}
+}
+@media (min-width:1001px) and (max-height:620px){
+  .theme p{display:none}
+  .isub{display:none}
+}
+@media (max-width:1000px){
+  .intro h1{font-size:clamp(26px,5.4vw,36px)}
+  .igrid{grid-template-columns:1fr}
+  .intro{min-height:0;padding:76px 0 48px}
+  .theme p{-webkit-line-clamp:3}
+}
+@media (max-width:560px){ .statline{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:900px){ .rail{display:none} }
+
+/* ── Norme metodologice ────────────────────────────────────────────────────────
+   The norme run to 24 000 paragraphs, ten times the contract. Each annex is its own
+   section so the browser can skip layout and paint for the ones off screen; the
+   intrinsic size keeps the scrollbar and the minimap honest while they are skipped. */
+.nx{content-visibility:auto}
+</style>
+</head>
+<body>
+
+<nav class="pagenav" id="pagenav">
+  <span class="pnrow"><a data-act="contract">Contract-cadru</a><a data-act="norme">Norme metodologice</a></span>
+  <span class="pnrow sub"><a data-page="schimbari">Schimbări propuse</a><a data-page="istoric">Istoric consolidări</a></span>
+</nav>
+<button class="themeToggle" id="tt" title="Comută tema">◐</button>
+<div class="hud"><i id="hudbar"></i></div>
+<div class="rail" id="rail"><canvas id="mapc"></canvas><i class="mapcur" id="mapcur"></i>
+  <i class="maphover" id="maphover"></i><span class="maptip" id="maptip"></span></div>
+<div class="navbar" id="navbar">
+  <button id="btop" title="La început">⤒</button>
+  <span class="seg" id="anexseg"><b>Anexa</b>
+    <button id="ba1" title="Anexa nr. 1 — pachetele de servicii">1</button>
+    <button id="ba2" class="on" title="Anexa nr. 2 — Contractul-cadru">2</button></span>
+  <input id="artin" type="text" inputmode="numeric" autocomplete="off"
+         placeholder="Art." title="Scrie numărul și apasă Enter">
+  <button id="bprev">‹ Anterioara</button>
+  <span class="pos" id="spos">– / 74</span>
+  <button id="bnext">Următoarea ›</button>
+  <button id="bbot" title="La final">⤓</button>
+</div>
+
+<!-- ═══════════ OPENING ═══════════ -->
+<div class="wrap">
+<section class="intro">
+  <div class="igrid">
+    <div class="icol">
+      <div class="kicker">CNAS · transparență decizională · 7 august 2026</div>
+      <h1>Contractul-cadru 2023–2026: <em>74 de schimbări propuse</em></h1>
+      <p class="isub">Proiect de hotărâre pentru modificarea și completarea HG nr. 521/2023.
+        Comparație între forma în vigoare a anexei nr. 2 și forma propusă.</p>
+      <div class="statline">
+        <div class="stat"><div class="n" id="s0">74</div><div class="l">schimbări</div></div>
+        <div class="stat add"><div class="n" id="s1">38</div><div class="l">adăugiri</div></div>
+        <div class="stat mod"><div class="n" id="s2">32</div><div class="l">înlocuiri</div></div>
+        <div class="stat cut"><div class="n" id="s3">4</div><div class="l">eliminări</div></div>
+      </div>
+      <div class="legend">
+        <span class="lg a"><i></i> text adăugat</span>
+        <span class="lg c"><i></i> text tăiat</span>
+        <span class="lg m"><i></i> înlocuire, cuvânt cu cuvânt</span>
+      </div>
+      <p class="inote" id="fulltitle"></p>
+      <button class="startbtn" id="bstart">Deschide contractul ↓</button>
+    </div>
+
+    <div class="icol">
+      <div class="tkick">Grupare tematică</div>
+      <div class="tlist" id="themes"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════ THE DOCUMENT ═══════════ -->
+<section id="docview">
+  <div class="docwrap">
+    <div class="dochead">
+      <div class="kicker">Textul consolidat cu schimbările aplicate</div>
+      <h2>Anexa nr. 2 — Contractul-cadru, integral</h2>
+      <p>Cele 2.644 de paragrafe ale formei în vigoare, cu fiecare schimbare marcată la locul ei.
+         Navigare: harta din dreapta, numărul unei schimbări sau săgețile ← →.</p>
+    </div>
+    <div class="dcol" id="doccol"></div>
+  </div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<div class="wrap">
+
+<section class="sec" id="index">
+  <div class="sechead">
+    <div class="kicker">Index</div>
+    <h2>Toate cele 74, pe scurt</h2>
+    <p class="sub">Click pe orice rând pentru a sări la modificarea respectivă în document.</p>
+  </div>
+  <div class="tblwrap"><table class="idx"><thead><tr>
+    <th>Nr.</th><th>Tip</th><th>Prevederea modificată</th><th>Ce se schimbă</th>
+  </tr></thead><tbody id="idxbody"></tbody></table></div>
+</section>
+
+<footer class="foot">
+  <p><b>Surse.</b> Forma în vigoare a contractului: <i>Contract-cadru din 2023 care reglementează
+  condiţiile acordării asistenţei medicale, a medicamentelor şi a dispozitivelor medicale în cadrul
+  sistemului de asigurări sociale de sănătate</i> (anexa nr. 2 la HG nr. 521/2023), versiune consolidată
+  la 16 ianuarie 2026 — 2.644 de paragrafe, 234 de articole, 14 capitole, redate integral.
+  Modificările, încadrarea și motivările: tabelul comparativ al proiectului de HG pus în transparență
+  decizională de CNAS, 7 august 2026, împreună cu nota de fundamentare a proiectului.</p>
+  <p style="margin-top:14px"><b>Cum se citește.</b> La înlocuiri, diferența e calculată cuvânt cu
+  cuvânt între textul în vigoare și forma propusă: se barează doar ce dispare, se colorează în verde
+  doar ce apare. Acolo unde tabelul nu citează un text comparabil, modificarea apare ca bloc separat.
+  Cele patru modificări din anexa nr. 1 (pachetele de servicii) nu au text în vigoare afișabil —
+  documentul-sursă conține numai anexa nr. 2 —, așa că forma actuală e reconstituită din nota de
+  fundamentare și apare la începutul documentului.</p>
+</footer>
+
+</div>
+
+<script>
+const DATA = __DATA__;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const P = DATA.P || [], K = DATA.K || '', CH = DATA.changes || [], N = CH.length;
+const P1 = DATA.P1 || [], K1 = DATA.K1 || '';   /* anexa nr. 1 */
+/* norme metodologice: 24 000 paragraphs and their own 139 proposed changes */
+const PN = DATA.PN || [], KN = DATA.KN || '', NCH = DATA.NCH || [];
+const REF = DATA.REF || {};   /* referatul de aprobare, pe punctele pe care le susține */
+
+/* Which act this page is about. The contract and the norme are separate documents with
+   separate amending acts, so they are separate pages; everything below reads the body
+   through DP/DK so the rest of the page does not have to care which one it is. */
+const MODE = DATA.MODE || 'contract';
+const isN  = MODE === 'norme';
+const DP = isN ? PN : P, DK = isN ? KN : K;
+const DCH = isN ? NCH : CH;
+const KIND_RO = {add:'Adăugire', cut:'Eliminare', mod:'Înlocuire'};
+const KIND_COLOR = {add:'var(--greenInk)', cut:'var(--redInk)', mod:'var(--amber)'};
+
+const PAGE = DATA.PAGE || 'schimbari';
+const HREF = {contract: {schimbari:'index.html', istoric:'istoric.html'},
+              norme:    {schimbari:'norme.html', istoric:'norme-istoric.html'}};
+document.querySelectorAll('#pagenav [data-act]').forEach(a => {
+  a.href = HREF[a.dataset.act][PAGE];
+  a.classList.toggle('cur', a.dataset.act === MODE);
+});
+document.title = (MODE === 'norme' ? 'Normele metodologice' : 'Contractul-cadru')
+  + (PAGE === 'istoric' ? ' — istoricul consolidărilor' : ' — schimbările propuse');
+document.querySelectorAll('#pagenav [data-page]').forEach(a => {
+  a.href = HREF[MODE][a.dataset.page];
+  a.classList.toggle('cur', a.dataset.page === PAGE);
+});
+
+const nRO = n => n.toLocaleString('ro-RO');
+/* set text on an element that may not exist: the four pages share this template but not
+   all of its furniture */
+const set = (sel, prop, val) => { const e = document.querySelector(sel); if (e) e[prop] = val; };
+$('#fulltitle').textContent = isN
+  ? 'Sursa: Normele metodologice de aplicare a HG nr. 521/2023, aprobate prin Ordinul nr. '
+    + '1.857/441/2023, formă consolidată la 1 ianuarie 2026 — ' + nRO(PN.length)
+    + ' de paragrafe în 51 de anexe. Schimbările sunt preluate din proiectul de ordin '
+    + 'al ministrului sănătății și al președintelui CNAS și aplicate în textul în vigoare.'
+  : 'Surse: anexele nr. 1 și 2 la HG nr. 521/2023, formă consolidată la 16 ianuarie 2026 — '
+    + nRO(P.length) + ' de paragrafe. Schimbările sunt preluate din tabelul comparativ al '
+    + 'proiectului și aplicate în textul în vigoare.';
+
+/* the norme pages are the same machine pointed at a different act, so their copy is set
+   here rather than duplicated into a second template */
+if (isN){
+  const cnt = k => NCH.filter(c => c.kind === k).length;
+  if (PAGE === 'istoric'){
+    set('.kicker', 'textContent', 'Istoricul actului · legislatie.just.ro');
+    set('.intro h1', 'innerHTML', 'Normele metodologice: <em>istoricul consolidărilor</em>');
+    set('.isub', 'textContent',
+      'Consolidările succesive ale normelor metodologice între 2 iulie 2023 și 1 ianuarie 2026, '
+      + 'peste care se suprapun schimbările propuse acum. Alegeți o versiune pentru a vedea în '
+      + 'albastru textul intrat în vigoare atunci.');
+  } else {
+    set('.kicker', 'textContent', 'Ministerul Sănătății și CNAS · proiect de ordin');
+    set('.intro h1', 'innerHTML',
+      'Normele metodologice: <em>' + NCH.length + ' de schimbări propuse</em>');
+    set('.isub', 'textContent',
+      'Proiect de ordin pentru modificarea și completarea Normelor metodologice aprobate prin '
+      + 'Ordinul nr. 1.857/441/2023. Comparație între forma în vigoare și forma propusă.');
+  }
+  set('#bstart', 'textContent', 'Deschide normele ↓');
+  document.querySelector('#docview h2').textContent = 'Normele metodologice, integral';
+  document.querySelector('#docview .dochead p').textContent =
+    'Cele ' + nRO(PN.length) + ' de paragrafe ale formei în vigoare, în 51 de anexe, cu fiecare '
+    + 'schimbare marcată la locul ei. Navigare: harta din dreapta, numărul unei anexe sau săgețile ← →.';
+  set('#index h2', 'textContent', 'Toate cele ' + NCH.length + ', pe scurt');
+  const foot = document.querySelector('.foot');
+  if (foot) foot.innerHTML =
+    '<p><b>Surse.</b> Forma în vigoare a normelor: <i>Norme metodologice din 30 mai 2023 de '
+    + 'aplicare a Hotărârii Guvernului nr. 521/2023</i>, aprobate prin Ordinul ministrului '
+    + 'sănătății și al președintelui CNAS nr. 1.857/441/2023, versiune consolidată la 1 ianuarie '
+    + '2026 — ' + nRO(PN.length) + ' de paragrafe în 51 de anexe, redate integral. Schimbările: '
+    + 'proiectul de ordin de modificare și completare, ' + NCH.length + ' de puncte.</p>'
+    + '<p style="margin-top:14px"><b>Cum se citește.</b> Proiectul este un ordin de modificare: '
+    + 'el citează numai textul nou, iar forma în vigoare a fost regăsită în norme și comparată cu '
+    + 'el cuvânt cu cuvânt. Unde potrivirea nu e sigură, textul nou apare marcat '
+    + '„poziție aproximativă", fără a bara nimic — pentru că textul de acolo poate rămâne în vigoare.</p>';
+  const stats = {s0: NCH.length, s1: cnt('add'), s2: cnt('mod'), s3: cnt('cut')};
+  Object.keys(stats).forEach(k => { const e = $('#' + k); if (e) e.textContent = stats[k]; });
+}
+/* the history page shows a different set of counters, so set only what exists */
+const setNum = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+if (DATA.stats){
+  setNum('#s0', DATA.stats.total); setNum('#s1', DATA.stats.add);
+  setNum('#s2', DATA.stats.mod);   setNum('#s3', DATA.stats.cut);
+}
+/* the draft act repeals nothing outright — the four provisions that lose text do so by
+   being rewritten — so that counter would read a bare zero */
+document.querySelectorAll('.statline .stat').forEach(st => {
+  const n = st.querySelector('.n');
+  if (n && n.textContent.trim() === '0') st.remove();
+});
+
+/* ---------- text helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+const MARKER = /^(\([0-9]{1,3}[¹²³⁴⁵]?\)|[a-zșşțţăâî]{1,2}[¹²³]?\))(?=\S)/;
+function prettyRaw(t){ return t.replace(MARKER, '$1 '); }   /* "g)să elibereze…" -> "g) să…" */
+function pretty(t){ return esc(prettyRaw(t)); }
+
+function line(k){
+  const kind = K[k], t = P[k];
+  if (kind === 'c') return '<p class="cap">' + esc(t.replace(/^CAPITOLUL\s+([IVXL]+):/, 'Capitolul $1 — ')) + '</p>';
+  if (kind === 's') return '<p class="sec">' + esc(t.replace(/^SEC[ŢT]IUNEA\s+(\d+):/, '$1. ')) + '</p>';
+  if (kind === 'a') return '<p class="art" data-art="' + k + '">' + esc(t) + '</p>';
+  return '<p>' + pretty(t) + '</p>';
+}
+
+function line1(k){
+  const kind = K1[k], t = P1[k];
+  if (kind === 'c') return '<p class="cap" data-a1h="' + k + '">' + esc(t) + '</p>';
+  if (kind === 's') return '<p class="sec" data-a1h="' + k + '">' + esc(t) + '</p>';
+  if (kind === 'a') return '<p class="art" data-a1h="' + k + '">' + esc(t) + '</p>';
+  return '<p>' + pretty(t) + '</p>';
+}
+
+/* An annex heading in the norme is the top division there, so it takes the grey band
+   rather than the red one, which stays reserved for the three parts of the page. */
+function lineN(k){
+  const kind = KN[k], t = PN[k];
+  if (kind === 'x') return '<p class="sec nxh" data-nh="' + k + '">' + esc(t) + '</p>';
+  if (kind === 'c') return '<p class="sec" data-nh="' + k + '">' + esc(t) + '</p>';
+  if (kind === 's') return '<p class="art" data-nh="' + k + '">' + esc(t) + '</p>';
+  if (kind === 'a') return '<p class="art" data-nh="' + k + '">' + esc(t) + '</p>';
+  return '<p>' + pretty(t) + '</p>';
+}
+
+/* Where a strikethrough belongs inside a line box, from the font's own metrics. */
+let _mctx = null;
+function strikeGeometry(el){
+  const cs = getComputedStyle(el);
+  const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.7;
+  try {
+    _mctx = _mctx || document.createElement('canvas').getContext('2d');
+    _mctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    const m = _mctx.measureText('x'), f = _mctx.measureText('Hxg');
+    const asc = f.fontBoundingBoxAscent, desc = f.fontBoundingBoxDescent, xh = m.actualBoundingBoxAscent;
+    if (asc > 0 && desc >= 0 && xh > 0){
+      const sy = (lh - (asc + desc)) / 2 + asc - xh / 2;
+      if (sy > 2 && sy < lh - 2) return {lh, sy: +sy.toFixed(2)};
+    }
+  } catch (e) {}
+  return {lh, sy: +(lh * 0.56).toFixed(2)};
+}
+
+/* ---------- inline redline ----------
+   The table quotes the new wording and writes (…) wherever the old text carries on
+   unchanged, so a plain LCS marks those elided stretches as deleted. Deleted runs
+   longer than KEEPRUN words are those elisions, and get put back as context. */
+const KEEPRUN = 20;
+function words(t){ return t.match(/\S+/g) || []; }
+/* Comparison key only — the words shown are always the originals. Romanian is written
+   with two incompatible sets of diacritics: the consolidated contract uses comma-below
+   (ș, ț), the draft act cedilla (ş, ţ). Without folding them, every accented word reads
+   as deleted-and-reinserted and the redline turns to noise. */
+function key(w){
+  return w.replace(/[^0-9a-zA-ZăâîșşțţĂÂÎȘŞȚŢ,.]/g, '').toLowerCase()
+          .replace(/[ăâ]/g, 'a').replace(/î/g, 'i')
+          .replace(/[șş]/g, 's').replace(/[țţ]/g, 't');
+}
+
+function lcsOps(a, b){
+  const na = a.map(key), nb = b.map(key), n = na.length, m = nb.length;
+  const dp = new Int32Array((n + 1) * (m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i * (m + 1) + j] = na[i] === nb[j]
+        ? dp[(i + 1) * (m + 1) + j + 1] + 1
+        : Math.max(dp[(i + 1) * (m + 1) + j], dp[i * (m + 1) + j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m){
+    if (na[i] === nb[j]) out.push([' ', a[i++], j++]);
+    else if (dp[(i + 1) * (m + 1) + j] >= dp[i * (m + 1) + j + 1]) out.push(['-', a[i++]]);
+    else out.push(['+', b[j++]]);
+  }
+  while (i < n) out.push(['-', a[i++]]);
+  while (j < m) out.push(['+', b[j++]]);
+  return out;
+}
+function soften(ops){
+  const res = [];
+  for (let i = 0; i < ops.length; ){
+    if (ops[i][0] === '-'){
+      let j = i; while (j < ops.length && ops[j][0] === '-') j++;
+      const run = ops.slice(i, j);
+      if (run.length > KEEPRUN) for (const r of run) res.push([' ', r[1]]);
+      else res.push(...run);
+      i = j;
+    } else res.push(ops[i++]);
+  }
+  return res;
+}
+function redline(c, oldOverride){
+  if (!oldOverride && !c.hi.length) return null;
+  const old = oldOverride !== undefined ? prettyRaw(oldOverride)
+                                        : c.hi.map(k => prettyRaw(P[k])).join(' ');
+  /* CNAS's table wrapped the proposed wording in „…" inside a sentence of commentary;
+     the draft act carries it plain, and then the whole field is the new wording. */
+  const qs = c.proposed.match(/„([^”]{15,})”/g);
+  let q = qs ? qs.map(x => x.slice(1, -1)).sort((a, b) => b.length - a.length)[0]
+             : c.proposed;
+  if (!q || q.length < 15) return null;
+  q = prettyRaw(q.replace(/\(\s*(…|\.\.\.)\s*\)/g, ' ').trim());
+  const a = words(old), b = words(q);
+  if (!a.length || !b.length || a.length > 900 || b.length > 900) return null;
+
+  const ops = soften(lcsOps(a, b));
+  let del = 0, ins = 0, keep = 0;
+  for (const o of ops) o[0] === '-' ? del++ : o[0] === '+' ? ins++ : keep++;
+  if (!(del + ins) || del / Math.max(1, del + keep) >= 0.5) return null;
+
+  const groups = [];
+  for (const [op, w] of ops){
+    const last = groups[groups.length - 1];
+    if (!last || last.op !== op) groups.push({op, ws: [w]}); else last.ws.push(w);
+  }
+  return groups.map(g => {
+    const t = esc(g.ws.join(' '));
+    return g.op === '-' ? '<del>' + t + '</del>'
+         : g.op === '+' ? '<ins>' + t + '</ins>' : t;
+  }).join(' ');
+}
+
+/* ---------- build the document ---------- */
+const doccol = $('#doccol');
+const MARK = new Uint8Array(DP.length);
+const OWNER = new Int16Array(DP.length).fill(-1);
+
+/* in the norme the annexes are what a reader navigates by, not the articles */
+const ARTS = [];
+for (let i = 0; i < DP.length; i++)
+  if (DK[i] === 'a' || (isN && DK[i] === 'x')) ARTS.push([i, DP[i]]);
+function artAt(para){
+  let lo = 0, hi = ARTS.length - 1, r = null;
+  while (lo <= hi){ const m = (lo + hi) >> 1;
+    if (ARTS[m][0] <= para){ r = ARTS[m][1]; lo = m + 1; } else hi = m - 1; }
+  return r || (isN ? 'Începutul normelor' : 'Începutul contractului');
+}
+
+function buildDoc(){
+  const rlAt = new Map(), skip = new Set(), strikeAt = new Map(), insAt = new Map(), orphans = [];
+
+  CH.forEach((c, i) => {
+    if (c.a0 < 0){ orphans.push({c, i}); return; }
+    const anchor = c.hi.length ? c.hi[c.hi.length - 1] : c.a1 - 1;
+    if (c.kind !== 'add') for (const h of c.hi){ MARK[h] = 1; if (OWNER[h] < 0) OWNER[h] = i; }
+    if (c.kind !== 'cut' && !MARK[anchor]) MARK[anchor] = 2;
+    if (OWNER[anchor] < 0) OWNER[anchor] = i;
+
+    const rl = (c.kind === 'mod' || c.kind === 'cut') ? redline(c) : null;
+    if (rl){ rlAt.set(c.hi[0], {c, i, rl}); c.hi.forEach(h => skip.add(h)); return; }
+    if (c.kind !== 'add') c.hi.forEach(h => { if (!strikeAt.has(h)) strikeAt.set(h, {c, i}); });
+    if (!insAt.has(anchor)) insAt.set(anchor, []);
+    insAt.get(anchor).push({c, i});
+  });
+
+  const noted = new Set();
+  const tag = (c, i) => '<b class="chgtag" data-go="' + i + '">nr. ' + c.n + '</b>';
+  const wrap = (c, i, inner) => {
+    let note = '';
+    if (!noted.has(i) && c.nota){
+      noted.add(i);
+      note = '<aside class="docnote"><span class="dlab">Nota de fundamentare</span>' +
+             esc(c.nota) + '</aside>';
+    }
+    return '<div class="chgwrap" data-chg="' + i + '">' + note + inner + '</div>';
+  };
+  const insBlock = (c, i) => {
+    const label = c.kind === 'cut' ? 'Motivul eliminării'
+                : (c.kind === 'add' ? 'Text nou' : 'Text nou, în locul celui barat');
+    return wrap(c, i, '<div class="ins' + (c.kind === 'cut' ? ' isCut' : '') + '">' +
+      '<div class="insin blk on"><span class="vtag">Propunere</span>' + tag(c, i) +
+        '<span class="lab"><b class="sig">' + (c.kind === 'cut' ? '–' : '+') + '</b>' + label + '</span>' +
+        '<p>' + pretty(c.proposed).replace(/\n/g, '<br>') + '</p>' +
+      '</div></div>');
+  };
+
+  let html = '';
+  if (!isN){
+  html += '<p class="cap" id="anexa1">Anexa nr. 1 — pachetele de servicii medicale</p>';
+  const placed = new Set(orphans.filter(o => o.c.a1at !== undefined).map(o => o.i));
+  const stray = orphans.filter(o => !placed.has(o.i));
+  if (stray.length){
+    html += '<p class="sec">Schimbări propuse fără text corespondent</p>';
+    stray.forEach(({c, i}) => {
+      html += '<p class="art">' + esc(c.where) + '</p><p>' + pretty(c.current) + '</p>' + insBlock(c, i);
+    });
+  }
+  if (P1.length){
+    /* the four proposed anexa 1 changes, at the point of the text they touch */
+    const atA1 = new Map(), afterA1 = new Map();
+    orphans.forEach(({c, i}) => {
+      if (c.a1at === undefined) return;
+      (c.a1mode === 'after' ? afterA1 : atA1).set(c.a1at, {c, i});
+    });
+    for (let k = 0; k < P1.length; k++){
+      const hit = atA1.get(k);
+      if (hit){
+        const rl = redline(hit.c, P1[k]);
+        html += '<p class="tgt blk litm">' + '<span class="vtag">Propunere</span>' +
+          tag(hit.c, hit.i) +
+          '<span class="tlab"><b class="sig">±</b>Text modificat</span>' +
+          (rl ? '<span class="rl">' + rl + '</span>'
+              : '<span class="strike">' + pretty(P1[k]) + '</span>') + '</p>';
+        if (!rl) html += insBlock(hit.c, hit.i);
+      } else {
+        html += line1(k).replace(/^<p/, '<p data-a1="' + k + '"');
+      }
+      const aft = afterA1.get(k);
+      if (aft) html += insBlock(aft.c, aft.i);
+    }
+  }
+  html += '<p class="cap" id="anexa2">Anexa nr. 2 — Contractul-cadru</p>';
+
+  for (let k = 0; k < P.length; k++){
+    const rl = rlAt.get(k);
+    if (rl){
+      html += wrap(rl.c, rl.i,
+        '<p class="tgt blk ' + (rl.c.kind === 'cut' ? 'lit' : 'litm') + '">' +
+        '<span class="vtag">Propunere</span>' + tag(rl.c, rl.i) +
+        '<span class="tlab"><b class="sig">±</b>' +
+        (rl.c.kind === 'cut' ? 'Text eliminat' : 'Text modificat') + '</span>' +
+        '<span class="rl">' + rl.rl + '</span></p>');
+    } else if (!skip.has(k)){
+      const st = strikeAt.get(k);
+      if (st){
+        html += wrap(st.c, st.i,
+          '<p class="tgt blk lit dim">' +
+          '<span class="vtag">Propunere</span>' + tag(st.c, st.i) +
+          '<span class="tlab"><b class="sig">–</b>Text barat</span>' +
+          '<span class="strike">' + pretty(P[k]) + '</span></p>');
+      } else {
+        html += (k % 12 === 0) ? line(k).replace(/^<p/, '<p data-p="' + k + '"') : line(k);
+      }
+    }
+    const ins = insAt.get(k);
+    if (ins) ins.forEach(({c, i}) => { html += insBlock(c, i); });
+  }
+  }   /* end of the contract half */
+
+  /* ---------- norme metodologice ---------- */
+  if (isN && PN.length){
+    html += '<p class="cap" id="norme">Norme metodologice — Ordinul nr. 1.857/441/2023</p>';
+
+    /* the minimap reads MARK, so stamp the norme changes into it */
+    NCH.forEach((c, i) => {
+      if (c.at === null || c.at === undefined) return;
+      const span = Math.max(1, c.len || 1);
+      if (c.kind === 'add' || c.weak){ if (!MARK[c.at]) MARK[c.at] = 2; }
+      else for (let d = 0; d < span; d++) MARK[c.at + d] = 1;
+      if (OWNER[c.at] < 0) OWNER[c.at] = i;
+    });
+
+    /* The margin note carries the reasoning where the referat de aprobare argues this
+       point, and the order's own instruction otherwise — the referat is written by care
+       area and argues only the substantial changes, so a third of the points have one.
+       The instruction stays reachable on the tag either way.
+       A change can also land on an annex heading (point 91 replaces anexa 23B II whole),
+       and that heading still has to answer the number box — hence data-nh on the wrapper. */
+    const nwrap = (c, i, inner) => {
+      const r = REF[c.n];
+      const note = r
+        ? '<aside class="docnote"><span class="dlab">Referatul de aprobare · ' +
+          esc(r.sec.replace(/^[Îî]n /, '')) + '</span>' + esc(r.text) + '</aside>'
+        : '<aside class="docnote"><span class="dlab">Textul ordinului</span>' +
+          esc(c.head) + '</aside>';
+      return '<div class="chgwrap" data-nchg="' + i + '"' +
+        (KN[c.at] === 'x' ? ' data-nh="' + c.at + '"' : '') + '>' + note + inner + '</div>';
+    };
+    const ntag = (c, i) => '<b class="chgtag" data-gon="' + i + '" title="' +
+      esc(c.head) + '">nr. ' + c.n + '</b>';
+    const nins = (c, i, label) =>
+      '<div class="ins' + (c.kind === 'cut' ? ' isCut' : '') + '">' +
+      '<div class="insin blk on"><span class="vtag">Propunere</span>' + ntag(c, i) +
+      '<span class="lab"><b class="sig">' + (c.kind === 'cut' ? '–' : '+') + '</b>' + label +
+      '</span><p>' + pretty(c.new || c.head) + '</p></div></div>';
+
+    const nAt = new Map(), nAfter = new Map(), nSkip = new Set();
+    NCH.forEach((c, i) => {
+      if (c.at === null || c.at === undefined) return;
+      /* `weak`: the provision was located only approximately — show the new wording
+         where it belongs, but strike nothing, since the text here may still stand */
+      if (c.kind === 'add' || c.weak){
+        if (!nAfter.has(c.at)) nAfter.set(c.at, []);
+        nAfter.get(c.at).push({c, i});
+        return;
+      }
+      nAt.set(c.at, {c, i});
+      for (let d = 0; d < (c.len || 1); d++) nSkip.add(c.at + d);
+    });
+
+    /* A section the browser has not laid out yet reports zero height, so without a
+       reserved size all 79 annexes collapse onto the same offset and every jump lands
+       in the same place. Estimate each one from its own text; `auto` lets the browser
+       replace the estimate with the true height once it has rendered the section. */
+    const nxStart = [];
+    for (let k = 0; k < PN.length; k++) if (KN[k] === 'x') nxStart.push(k);
+    const nxSize = new Map();
+    nxStart.forEach((s, j) => {
+      const end = j + 1 < nxStart.length ? nxStart[j + 1] : PN.length;
+      let h = 0;
+      for (let k = s; k < end; k++) h += Math.ceil(PN[k].length / 95) * 29 + 13;
+      nxSize.set(s, Math.round(h));
+    });
+
+    let open = false;
+    for (let k = 0; k < PN.length; k++){
+      if (KN[k] === 'x'){                       /* one section per annex, so the browser
+                                                   can skip what is off screen */
+        if (open) html += '</section>';
+        html += '<section class="nx" style="contain-intrinsic-size:auto ' +
+                nxSize.get(k) + 'px">'; open = true;
+      }
+      const hit = nAt.get(k);
+      if (hit){
+        const c = hit.c;
+        if (c.html){
+          html += nwrap(c, hit.i,
+            '<p class="tgt blk litm"><span class="vtag">Propunere</span>' + ntag(c, hit.i) +
+            '<span class="tlab"><b class="sig">±</b>Text modificat</span>' +
+            '<span class="rl">' + c.html + '</span></p>');
+        } else {
+          /* no confident word-level diff: strike the old wording, then give the new one */
+          let old = '';
+          for (let d = 0; d < (c.len || 1); d++)
+            old += '<p class="tgt blk lit dim"><span class="strike">' + pretty(PN[k + d]) + '</span></p>';
+          html += nwrap(c, hit.i,
+            '<p class="tgt blk lit"><span class="vtag">Propunere</span>' + ntag(c, hit.i) +
+            '<span class="tlab"><b class="sig">' + (c.kind === 'cut' ? '–' : '±') + '</b>' +
+            (c.kind === 'cut' ? 'Text eliminat' : 'Text înlocuit') + '</span></p>' + old +
+            (c.kind === 'cut' ? '' : nins(c, hit.i,
+              c.sep ? 'Anexă înlocuită, redată în anexa la ordin' : 'Text nou, în locul celui barat')));
+        }
+      } else if (!nSkip.has(k)){
+        html += (k % 24 === 0) ? lineN(k).replace(/^<p/, '<p data-np="' + k + '"') : lineN(k);
+      }
+      const aft = nAfter.get(k);
+      if (aft) aft.forEach(({c, i}) => {
+        const label = c.sep ? (c.kind === 'add' ? 'Anexă nouă, redată în anexa la ordin'
+                                               : 'Anexă înlocuită, redată în anexa la ordin')
+                    : c.weak ? 'Text nou — poziție aproximativă'
+                    : 'Text nou';
+        html += nwrap(c, i, nins(c, i, label));
+      });
+    }
+    if (open) html += '</section>';
+  }
+
+  doccol.innerHTML = html;
+
+  const probe = doccol.querySelector('.strike, .rl');
+  if (probe){
+    const g = strikeGeometry(probe);
+    doccol.querySelectorAll('.tgt').forEach(e => {
+      e.style.setProperty('--lh', g.lh + 'px');
+      e.style.setProperty('--sy', g.sy + 'px');
+    });
+  }
+}
+buildDoc();
+
+/* Page-absolute offsets, measured once the document is laid out. Reading offsetTop
+   is what broke navigation before: inside a positioned wrapper — or while the section
+   was still display:none — every offset came back 0 and every click went to the top. */
+let stops = [], stopsN = [], normeTop = Infinity, samples = [], VH = innerHeight;
+function measure(){
+  VH = innerHeight || 800;
+  const y = scrollY;
+  samples = [...doccol.querySelectorAll(isN ? '[data-np]' : '[data-p]')]
+    .map(e => [e.getBoundingClientRect().top + y, +(isN ? e.dataset.np : e.dataset.p)]);
+  const collect = (attr, key) => {
+    const seen = new Set(), out = [];
+    doccol.querySelectorAll('[' + attr + ']').forEach(el => {
+      const i = +el.dataset[key];
+      if (seen.has(i)) return;
+      seen.add(i);
+      out.push({i, top: el.getBoundingClientRect().top + y});
+    });
+    return out.sort((a, b) => a.top - b.top);
+  };
+  stops  = collect('data-chg', 'chg');
+  stopsN = collect('data-nchg', 'nchg');
+  const nh = doccol.querySelector('#norme');
+  normeTop = nh ? nh.getBoundingClientRect().top + y : Infinity;
+  layoutNotes();
+}
+
+/* Margin notes are absolutely placed against their own block, so two changes close
+   together used to print on top of one another. Walk them in order and push each one
+   just below the previous, marking the ones that had to move. */
+function layoutNotes(){
+  const notes = [...doccol.querySelectorAll('.docnote')];
+  if (!notes.length) return;
+  notes.forEach(n => { n.style.top = ''; n.classList.remove('moved'); n.style.removeProperty('--lift'); });
+  if (getComputedStyle(notes[0]).position !== 'absolute') return;   /* stacked layout */
+  const y = scrollY;
+  let prevBottom = -1e9;
+  for (const n of notes){
+    const anchor = n.parentElement.getBoundingClientRect().top + y;
+    let top = anchor + 4;
+    if (top < prevBottom + 16){
+      const lift = (prevBottom + 16) - top;
+      top += lift;
+      n.style.setProperty('--lift', Math.round(lift) + 'px');
+      n.classList.add('moved');
+    }
+    n.style.top = Math.round(top - anchor) + 'px';
+    prevBottom = top + n.offsetHeight;
+  }
+}
+measure();
+
+/* ---------- the minimap ---------- */
+const mapc = $('#mapc'), mapcur = $('#mapcur'), rail = $('#rail');
+const maphover = $('#maphover'), maptip = $('#maptip');
+const MAPW = 48;
+let MAPH = 600;
+
+/* Wrap the document into notional lines so the map reads like justified type:
+   every line runs the full measure except the last of each paragraph. */
+const CPL = 88;
+const lineFill = [], lineMark = [], lineChap = [];
+for (let i = 0; i < DP.length; i++){
+  const len = DP[i].length || 1;
+  const n = Math.max(1, Math.ceil(len / CPL));
+  const rem = len - (n - 1) * CPL;
+  for (let k = 0; k < n; k++){
+    lineFill.push(k === n - 1 ? Math.max(.14, rem / CPL) : 1);
+    lineMark.push(MARK[i]);
+    lineChap.push(k === 0 && (DK[i] === 'c' || DK[i] === 'x') ? 1 : 0);
+  }
+}
+
+let picked = null;      /* the consolidation currently filtered, if any */
+function drawMap(){
+  MAPH = Math.max(300, Math.min(720, innerHeight - 170));
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  mapc.width = Math.round(MAPW * dpr); mapc.height = Math.round(MAPH * dpr);
+  mapc.style.width = MAPW + 'px'; mapc.style.height = MAPH + 'px';
+  const g = mapc.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, MAPW, MAPH);
+  const cs = getComputedStyle(document.body);
+  const ink = cs.getPropertyValue('--ink').trim() || '#16181D';
+  const red = cs.getPropertyValue('--redInk').trim() || '#C8102E';
+  const green = cs.getPropertyValue('--greenInk').trim() || '#0E7A4A';
+  const per = lineFill.length / MAPH;
+
+  for (let r = 0; r < MAPH; r++){
+    const a = Math.floor(r * per), b = Math.min(lineFill.length, Math.floor((r + 1) * per) + 1);
+    if (a >= lineFill.length) break;
+    let mark = 0, chapter = false;
+    for (let i = a; i < b; i++){
+      if (lineMark[i] === 1) mark = 1; else if (lineMark[i] === 2 && mark !== 1) mark = 2;
+      if (lineChap[i]) chapter = true;
+    }
+    const w = 3 + lineFill[a] * (MAPW - 6);
+    if (chapter){ g.fillStyle = ink; g.globalAlpha = .22; g.fillRect(0, r, MAPW, 1); }
+    if (mark){
+      g.fillStyle = mark === 1 ? red : green; g.globalAlpha = .9;
+      g.fillRect(2, r, Math.max(w, MAPW * .5), 1);
+    } else {
+      g.fillStyle = ink; g.globalAlpha = .3;
+      g.fillRect(2, r, w, 1);
+    }
+  }
+  g.globalAlpha = 1;
+}
+drawMap();
+
+$('#tt').onclick = () => {
+  const c = document.documentElement.getAttribute('data-theme')
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', c === 'dark' ? 'light' : 'dark');
+  drawMap();
+};
+
+/* the paragraph under a given screen y on the map */
+function mapProbe(clientY){
+  const y = Math.max(0, Math.min(MAPH, clientY - mapc.getBoundingClientRect().top));
+  const para = Math.max(0, Math.min(DP.length - 1, Math.round(y / MAPH * DP.length)));
+  const band = Math.ceil(DP.length / MAPH) + 1;  /* one row covers several paragraphs */
+  let owner = -1;
+  for (let k = Math.max(0, para - band); k <= Math.min(DP.length - 1, para + band); k++)
+    if (OWNER[k] >= 0){ owner = OWNER[k]; break; }
+  return {y, para, owner};
+}
+
+let sHoverY = -1;
+rail.addEventListener('mousemove', e => {
+  const {y, para, owner} = mapProbe(e.clientY);
+  const ry = Math.round(y);
+  if (ry === sHoverY) return;
+  sHoverY = ry;
+  maphover.style.setProperty('--hy', ry + 'px');
+  maptip.style.setProperty('--hy', ry + 'px');
+  const c = owner >= 0 ? DCH[owner] : null;
+  maptip.innerHTML = '<b>' + esc(artAt(para)) + '</b>' + (c
+    ? '<br><span class="k" style="background:' + KIND_COLOR[c.kind] + '"></span>' +
+      '<i>nr. ' + c.n + ' · ' + esc(KIND_RO[c.kind]) + '</i>'
+    : '<br><i>fără modificări aici</i>');
+});
+rail.addEventListener('mouseleave', () => { sHoverY = -1; });
+
+/* click the map -> scroll to that paragraph */
+rail.addEventListener('click', e => {
+  const {para} = mapProbe(e.clientY);
+  if (!samples.length) return;
+  let lo = 0, hi = samples.length - 1;
+  while (lo < hi){ const m = (lo + hi + 1) >> 1; samples[m][1] <= para ? lo = m : hi = m - 1; }
+  scrollTo({top: Math.max(0, samples[lo][0] - VH * 0.25), behavior:'smooth'});
+});
+
+/* ---------- position readout ---------- */
+const hudbar = $('#hudbar'), navbar = $('#navbar'), spos = $('#spos');
+spos.textContent = '– / ' + DCH.length;   /* the markup carries the contract's 74 */
+const docview = $('#docview');
+let sMy = -1, ticking = false;
+
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    VH = innerHeight || VH || 800;
+    const max = Math.max(1, document.documentElement.scrollHeight - VH);
+    hudbar.style.setProperty('--prog', Math.min(1, scrollY / max).toFixed(4));
+
+    const r = docview.getBoundingClientRect();
+    const reading = r.top < VH * 0.6 && r.bottom > VH * 0.3;
+    rail.classList.toggle('on', reading);
+    navbar.classList.toggle('on', reading);
+
+    if (samples.length){
+      const y = scrollY + VH * 0.3;
+      let lo = 0, hi = samples.length - 1;
+      while (lo < hi){ const m = (lo + hi + 1) >> 1; samples[m][0] <= y ? lo = m : hi = m - 1; }
+      const my = Math.round(samples[lo][1] / DP.length * MAPH);
+      if (my !== sMy){ mapcur.style.setProperty('--my', my + 'px'); sMy = my; }
+    }
+    const L = activeStops();          /* `stops` is the contract's list and is empty
+                                         on the norme page — gate on the active one */
+    if (L.length){
+      const k = currentStopIndex(L);
+      spos.textContent = (k >= 0 ? DCH[L[k].i].n : '–') + ' / ' + DCH.length;
+    }
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+
+let rt = 0;
+addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => { measure(); drawMap(); sMy = -1; onScroll(); }, 150);
+});
+
+/* ---------- navigation ---------- */
+function goToChange(i){
+  const s = stops.find(o => o.i === i);
+  if (!s) return;
+  scrollTo({top: Math.max(0, s.top - VH * 0.22), behavior:'smooth'});
+}
+/* Two independent sets of changes live on the page — the 74 of the contract and the
+   139 of the norme. Which one the arrows walk depends on where the reader is. */
+function activeStops(){ return isN ? stopsN : stops; }
+function currentStopIndex(list){
+  const L = list || activeStops();
+  const y = scrollY + VH * 0.24;
+  let k = -1;
+  for (let i = 0; i < L.length; i++) if (L[i].top <= y + 6) k = i;
+  return k;                                   /* -1 when above the first change */
+}
+function stepChange(dir){
+  const L = activeStops();
+  if (!L.length) return;
+  let k = currentStopIndex(L) + dir;
+  k = Math.max(0, Math.min(L.length - 1, k));
+  scrollTo({top: Math.max(0, L[k].top - VH * 0.22), behavior:'smooth'});
+}
+$('#bnext').onclick = () => stepChange(1);
+$('#bprev').onclick = () => stepChange(-1);
+$('#btop').onclick  = () => scrollTo({top: docview.offsetTop, behavior:'smooth'});
+/* the two annexes are marked with an anchor as the document is built */
+const jump = sel => () => {
+  const el = doccol.querySelector(sel);
+  if (el) scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - VH * 0.16),
+                    behavior:'smooth'});
+};
+/* Anexa toggle: which annex the number box searches, and where it jumps. */
+const artin = $('#artin');
+let anex = 2;
+
+/* number typed by the reader -> the heading that carries it, per annex */
+const superN = t => t.replace(/¹/g,'1').replace(/²/g,'2').replace(/³/g,'3');
+function buildIndex(){
+  const map = new Map();
+  const put = (k, sel) => { if (k && !map.has(k)) map.set(k, sel); };
+  if (anex === 1){
+    /* anexa 1 is numbered by points (1.2.7.) and letters, not by articles */
+    const ROMAN = {i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10};
+    for (let k = 0; k < P1.length; k++){
+      const t = superN(P1[k]);
+      const sel = '[data-a1="' + k + '"],[data-a1h="' + k + '"]';
+      let m = t.match(/^(?:Capitolul|CAPITOLUL)\s+([IVXL]+)/i);
+      if (m){ put(m[1].toLowerCase(), sel); put(String(ROMAN[m[1].toLowerCase()] || ''), sel); continue; }
+      m = t.match(/^([0-9]+(?:\.[0-9]+)*)\.?\s/);
+      if (m){ put(m[1], sel); continue; }
+      m = t.match(/^([A-ZȘŢ])\.\s/);
+      if (m) put(m[1].toLowerCase(), sel);
+    }
+  } else if (anex === 'n'){
+    /* the norme are organised in 79 annexes; an article number would be ambiguous
+       across them, so the box addresses the annex — 7, 11A, 23B II */
+    for (let k = 0; k < PN.length; k++){
+      if (KN[k] !== 'x') continue;
+      const m = PN[k].match(/^Anexa nr\.\s*(.+)$/);
+      if (m) put(m[1].replace(/\s+/g, ' ').trim().toLowerCase(), '[data-nh="' + k + '"]');
+    }
+  } else {
+    for (let k = 0; k < P.length; k++){
+      if (K[k] !== 'a') continue;
+      const m = superN(P[k]).match(/^Art\.\s*([0-9]+)/);
+      if (m) put(m[1], '[data-art="' + k + '"]');
+    }
+  }
+  return map;
+}
+let artIndex = buildIndex();
+
+function setAnex(n, quiet){
+  anex = n;
+  /* the norme page has no annex segment at all — it is a single body */
+  const b1 = $('#ba1'), b2 = $('#ba2');
+  if (b1) b1.classList.toggle('on', n === 1);
+  if (b2) b2.classList.toggle('on', n === 2);
+  artin.placeholder = n === 1 ? 'Pct.' : (n === 'n' ? 'Anexa' : 'Art.');
+  artIndex = buildIndex();
+  if (!quiet) jump(n === 1 ? '#anexa1' : (n === 'n' ? '#norme' : '#anexa2'))();
+}
+$('#ba1').onclick = () => setAnex(1);
+$('#ba2').onclick = () => setAnex(2);
+if (isN) $('#anexseg').remove();
+
+function gotoUnit(){
+  const q = superN(artin.value.trim())
+              .replace(/^(art|pct|punctul|articolul|anexa|anexa nr)\.?\s*/i,'')
+              .replace(/\.$/,'').toLowerCase();
+  const sel = artIndex.get(q);
+  const el = sel && doccol.querySelector(sel);
+  if (!el){ artin.classList.add('miss'); setTimeout(() => artin.classList.remove('miss'), 700); return; }
+  artin.classList.remove('miss');
+  scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - VH * 0.16), behavior:'smooth'});
+}
+artin.addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ gotoUnit(); e.preventDefault(); }
+  e.stopPropagation();          /* the arrow shortcuts must not fire while typing */
+});
+setAnex(isN ? 'n' : 2, true);
+$('#bbot').onclick  = () => scrollTo({top: document.documentElement.scrollHeight, behavior:'smooth'});
+$('#bstart').onclick = () => scrollTo({top: docview.offsetTop, behavior:'smooth'});
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'j'){ stepChange(1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft'  || e.key === 'k'){ stepChange(-1); e.preventDefault(); }
+});
+
+/* ---------- outro ---------- */
+const byN = {}; CH.forEach((c, i) => byN[c.n] = i);
+
+if (isN && $('#themes')){
+  /* the norme have no thematic grouping in the source, but they do have 51 annexes —
+     which annexes the order opens is the useful shape of the change set */
+  const byAnx = new Map();
+  NCH.forEach((c, i) => {
+    const a = c.anexa || '—';
+    if (!byAnx.has(a)) byAnx.set(a, []);
+    byAnx.get(a).push(i);
+  });
+  const ord = [...byAnx.keys()].sort((x, y) =>
+    (parseInt(x, 10) || 999) - (parseInt(y, 10) || 999) || x.localeCompare(y));
+  set('.tkick', 'textContent', 'Anexele atinse de proiect · ' + ord.length + ' din 51');
+  $('#themes').classList.add('agrid');
+  $('#themes').innerHTML = ord.map(a => {
+    const L = byAnx.get(a);
+    return '<div class="theme" style="--tc:var(--redInk)" data-gon="' + L[0] + '"' +
+      ' title="Punctele nr. ' + L.map(i => NCH[i].n).join(', ') + '">' +
+      '<h3>Anexa ' + esc(a) + '</h3>' +
+      '<span class="cnt">' + L.length + (L.length === 1 ? ' schimbare' : ' schimbări') + '</span>' +
+      '</div>';
+  }).join('');
+  $('#idxbody').innerHTML = NCH.map((c, i) =>
+    '<tr data-gon="' + i + '"><td class="n">' + c.n + '</td>' +
+    '<td class="k"><span class="kp ' + c.kind + '">' + KIND_RO[c.kind] + '</span></td>' +
+    '<td class="w">' + esc('Anexa nr. ' + (c.anexa || '—')) + '</td>' +
+    '<td class="d">' + esc((c.new || c.head).slice(0, 190) +
+      ((c.new || c.head).length > 190 ? '…' : '')) + '</td></tr>').join('');
+} else if ($('#themes')){
+$('#themes').innerHTML = DATA.themes.map(t => {
+  const nums = t.items.join(', ');
+  return '<div class="theme" style="--tc:' + t.color + '" data-go="' + byN[t.items[0]] + '"' +
+    ' title="Schimbările nr. ' + nums + '">' +
+    '<h3>' + esc(t.name) + '</h3>' +
+    '<span class="cnt">' + t.items.length + (t.items.length === 1 ? ' schimbare' : ' schimbări') + '</span>' +
+    '<p>' + esc(t.desc) + '</p></div>';
+}).join('');
+
+$('#idxbody').innerHTML = CH.map((c, i) =>
+  '<tr data-go="' + i + '"><td class="n">' + c.n + '</td>' +
+  '<td class="k"><span class="kp ' + c.kind + '">' + KIND_RO[c.kind] + '</span></td>' +
+  '<td class="w">' + esc(c.where) + '</td>' +
+  '<td class="d">' + esc(c.proposed.slice(0, 190) + (c.proposed.length > 190 ? '…' : '')) + '</td></tr>').join('');
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go]');
+  if (el){ goToChange(+el.dataset.go); return; }
+  const en = e.target.closest('[data-gon]');
+  if (en){
+    const t = doccol.querySelector('[data-nchg="' + en.dataset.gon + '"]');
+    if (t) scrollTo({top: Math.max(0, t.getBoundingClientRect().top + scrollY - VH * 0.22),
+                     behavior:'smooth'});
+  }
+});
+
+/* deep link: #m38 opens modification 38 */
+function fromHash(){
+  const m = /^#m(\d+)$/.exec(location.hash);
+  if (!m) return;
+  const i = byN[+m[1]];
+  if (i !== undefined) goToChange(i);
+}
+addEventListener('hashchange', fromHash);
+addEventListener('load', () => { measure(); fromHash(); onScroll(); });
+
+/* The norme render their annexes lazily, so a section's height is an estimate until the
+   reader gets near it — and every position measured from an estimate is wrong the moment
+   the real text lands. Watch the column's own height and re-measure when it moves; without
+   this the change counter reads „–" all the way down a document it is standing inside. */
+if (window.ResizeObserver){
+  let lastH = 0, queued = false;
+  new ResizeObserver(() => {
+    const h = doccol.getBoundingClientRect().height;
+    if (Math.abs(h - lastH) < 2 || queued) return;
+    lastH = h;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; measure(); onScroll(); });
+  }).observe(doccol);
+}
+onScroll();
+
+if (location.search.indexOf('debug') >= 0)
+  window.__state = () => ({stops: stops.length, stopsN: stopsN.length, normeTop,
+                           inNorme: activeStops() === stopsN, samples: samples.length, MAPH, VH});
+})();
+</script>
+</body>
+</html>

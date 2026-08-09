@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>74 de mișcări în Contractul-cadru</title>
+<style>
+:root{
+  --bg:#FBFBFA; --ink:#16181D; --mut:#6B7280; --line:#E3E3E1;
+  --red:#C8102E;            /* culoarea antetului din tabelul comparativ */
+  --redInk:#C8102E; --redSoft:rgba(200,16,46,.10);
+  --greenInk:#0E7A4A; --greenSoft:rgba(14,122,74,.11);
+  --grey:#F2F2F2;           /* fundalul rândurilor „Nota de fundamentare" */
+  --card:#FFFFFF; --amber:#B45309;
+  --serif:Georgia,'Iowan Old Style','Times New Roman',Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(16,18,24,.05),0 8px 30px rgba(16,18,24,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F12; --ink:#E9EAEC; --mut:#9AA0A8; --line:#25272C;
+    --redInk:#FF6076; --redSoft:rgba(255,96,118,.14);
+    --greenInk:#42D98C; --greenSoft:rgba(66,217,140,.14);
+    --grey:#191B1F; --card:#141619; --amber:#E0A040;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0F12; --ink:#E9EAEC; --mut:#9AA0A8; --line:#25272C;
+  --redInk:#FF6076; --redSoft:rgba(255,96,118,.14);
+  --greenInk:#42D98C; --greenSoft:rgba(66,217,140,.14);
+  --grey:#191B1F; --card:#141619; --amber:#E0A040;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#FBFBFA; --ink:#16181D; --mut:#6B7280; --line:#E3E3E1;
+  --redInk:#C8102E; --redSoft:rgba(200,16,46,.10);
+  --greenInk:#0E7A4A; --greenSoft:rgba(14,122,74,.11);
+  --grey:#F2F2F2; --card:#FFFFFF; --amber:#B45309;
+  --shadow:0 1px 2px rgba(16,18,24,.05),0 8px 30px rgba(16,18,24,.06);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+p{margin:0}
+
+/* ══════════════ INTRO ══════════════ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--redInk);font-weight:700;margin-bottom:22px}
+.intro h1{font-size:clamp(36px,7.2vw,78px);max-width:16ch;margin-bottom:26px}
+.intro h1 em{font-style:normal;color:var(--redInk)}
+.lede{font-family:var(--serif);font-size:clamp(17px,2.1vw,22px);line-height:1.62;max-width:62ch;opacity:.85}
+.lede+.lede{margin-top:18px}
+.docref{margin-top:38px;padding:28px 32px;background:var(--grey);border-radius:2px;max-width:70ch;
+  box-shadow:inset 4px 0 0 var(--redInk);font-size:13.5px;line-height:1.62;color:var(--mut)}
+.docref b{color:var(--ink);font-weight:600}
+.statline{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+.stat{flex:1 1 170px;padding:28px 30px;border:1px solid var(--line);border-radius:2px;
+  background:var(--card);box-shadow:inset 4px 0 0 var(--ink)}
+.stat.add{box-shadow:inset 4px 0 0 var(--greenInk)}
+.stat.mod{box-shadow:inset 4px 0 0 var(--amber)}
+.stat.cut{box-shadow:inset 4px 0 0 var(--redInk)}
+.stat .n{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat .l{font-size:12px;color:var(--mut);margin-top:10px}
+.stat.add .n{color:var(--greenInk)} .stat.cut .n{color:var(--redInk)} .stat.mod .n{color:var(--amber)}
+.legend{margin-top:14px;display:flex;flex-wrap:wrap;gap:14px}
+.lg{flex:1 1 240px;display:flex;align-items:center;gap:14px;padding:22px 24px;
+  border:1px solid var(--line);border-radius:2px;font-size:13px;line-height:1.45;background:var(--card)}
+.lg i{width:12px;height:12px;border-radius:2px;flex:none}
+.lg.a i{background:var(--greenInk)} .lg.c i{background:var(--redInk)} .lg.m i{background:var(--amber)}
+.scrollcue{margin-top:52px;display:flex;align-items:center;gap:16px;color:var(--mut);
+  font-size:13px;line-height:1.6;padding:24px 28px;border:1px solid var(--line);border-radius:2px}
+.scrollcue b{color:var(--ink);font-weight:700}
+.scrollcue .arw{width:22px;height:34px;border:1.5px solid var(--mut);border-radius:2px;position:relative;flex:none}
+.scrollcue .arw::after{content:"";position:absolute;left:50%;top:7px;width:2.5px;height:7px;border-radius:2px;
+  background:var(--mut);transform:translateX(-50%);animation:cue 1.7s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}70%{opacity:0;transform:translate(-50%,11px)}}
+
+/* ══════════════ FILM ══════════════ */
+#film{position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;contain:strict}
+
+/* ---------- the contract itself, one continuous column ---------- */
+.colview{position:absolute;inset:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 85%,transparent 99%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 13%,#000 85%,transparent 99%)}
+.col{position:absolute;left:0;top:0;width:var(--cw,860px);max-width:calc(100vw - 40px);
+  transform:translate3d(var(--cx,0),var(--cy,0),0);will-change:transform;opacity:var(--co,1);
+  font-family:var(--serif);font-size:clamp(14px,1.5vw,17px);line-height:1.72;
+  contain:layout style}
+.col p{margin:0 0 11px;color:var(--ink);opacity:.86}
+.col p.art{font-family:var(--sans);font-weight:700;font-size:1.12em;opacity:1;
+  margin:30px 0 13px;letter-spacing:-.01em}
+.col p.cap{font-family:var(--sans);font-weight:700;font-size:.78em;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--redInk);opacity:1;margin:44px 0 16px}
+.col p.sec{font-family:var(--sans);font-weight:600;font-size:.88em;opacity:.85;margin:26px 0 11px}
+
+/* Depth of field: the rest of the contract stays fully written and readable, it just
+   falls slightly out of focus. Blur is a class, not a scrubbed value, so the browser
+   rasterises it twice per stop instead of on every frame. */
+.band{transition:filter .5s ease,opacity .5s ease}
+.col.dof .band{filter:blur(2px);opacity:.7}
+.col .zone{position:relative;z-index:2}
+
+/* Shared block treatment: square corners, an accent rule down the left edge and a
+   soft shadow falling to the right. */
+:root{--blkShadow:7px 7px 0 rgba(16,18,24,.10)}
+@media (prefers-color-scheme:dark){ :root{--blkShadow:7px 7px 0 rgba(0,0,0,.5)} }
+:root[data-theme="dark"]{--blkShadow:7px 7px 0 rgba(0,0,0,.5)}
+:root[data-theme="light"]{--blkShadow:7px 7px 0 rgba(16,18,24,.10)}
+.blk{border-radius:2px;background-color:rgba(0,0,0,0)}
+.blk.on{box-shadow:inset 4px 0 0 var(--acc),var(--blkShadow)}
+
+/* the paragraph under the knife */
+.col p.tgt{padding:24px 28px;margin:0 0 13px;--acc:var(--redInk)}
+.tgt.lit,.tgt.litg,.tgt.litm{box-shadow:inset 4px 0 0 var(--acc),var(--blkShadow)}
+.tgt.lit{background-color:var(--redSoft)}
+.tgt.litg{background-color:var(--greenSoft);--acc:var(--greenInk)}
+.tgt.cutting{opacity:calc(1 - var(--cut,0)*.46)}
+.tlab{display:flex;align-items:center;gap:9px;margin-bottom:11px;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:700;color:var(--redInk)}
+.tgt>.strike{display:block;
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0,transparent calc(var(--sy) - 1.2px),
+    var(--redInk) calc(var(--sy) - 1.2px),var(--redInk) calc(var(--sy) + 1.2px),
+    transparent calc(var(--sy) + 1.2px),transparent var(--lh));
+  background-size:calc(var(--cut,0)*100%) 100%;background-repeat:no-repeat;background-position:0 0}
+/* Inline edit marks. A replacement should read like a redlined sentence: only the
+   words that actually change are struck or added, the rest of the paragraph stands. */
+.tgt del{text-decoration:none;
+  color:color-mix(in srgb,var(--redInk) calc(var(--cut,0)*100%),var(--ink));
+  opacity:calc(1 - var(--cut,0)*.35);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:linear-gradient(to bottom,transparent 44%,
+    var(--redInk) 44%,var(--redInk) 56%,transparent 56%);
+  background-size:calc(var(--cut,0)*100%) 100%;background-repeat:no-repeat}
+.tgt ins{display:none;text-decoration:none;color:var(--greenInk);font-weight:600;
+  background-color:color-mix(in srgb,var(--greenInk) calc(var(--grow,0)*14%),transparent);
+  box-shadow:0 1.5px 0 color-mix(in srgb,var(--greenInk) calc(var(--grow,0)*100%),transparent);
+  opacity:var(--grow,0)}
+.tgt.editing ins{display:inline}
+.tgt.litm{background-color:color-mix(in srgb,var(--amber) 9%,transparent);--acc:var(--amber)}
+
+/* one square badge, identical geometry for the minus and the plus */
+.sig{width:16px;height:16px;border-radius:2px;background:var(--acc);color:#fff;flex:none;
+  display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:0;
+  font-family:var(--sans)}
+.tlab .sig{transform:scale(var(--minus,0))}
+.ins .lab .sig{transform:scale(var(--plus,0))}
+
+/* ADD — a new paragraph opens the document. `.ins` stays 0-height and the run below
+   is translated, so growing it costs a composite, never a reflow. */
+.ins{position:relative;height:0}
+.insclip{position:absolute;left:0;right:0;top:0;height:var(--h,0px);overflow:hidden}
+.insin{position:relative;padding:24px 28px;margin:0;
+  background-color:var(--greenSoft);--acc:var(--greenInk)}
+.insin p{opacity:1;margin:0}
+.ins .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:700;color:var(--greenInk);margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.ins.isCut .insin{background-color:var(--redSoft);--acc:var(--redInk)}
+.ins.isCut .lab{color:var(--redInk)}
+.after{transform:translate3d(0,var(--shift,0px),0);will-change:transform}
+
+/* ---------- warp overlay ---------- */
+.warphud{position:absolute;left:0;right:0;top:50%;z-index:5;
+  transform:translate3d(0,-50%,0);display:flex;flex-direction:column;align-items:center;gap:15px;
+  pointer-events:none;opacity:0;will-change:opacity}
+.warpjump{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(26px,5.4vw,54px);display:flex;align-items:center;gap:clamp(12px,3vw,28px);
+  background:var(--bg);padding:14px 28px;border-radius:2px}
+.warpjump .to{color:var(--redInk)}
+.warpjump .dash{flex:none;width:clamp(44px,11vw,120px);height:2px;background:var(--line);position:relative;overflow:hidden}
+.warpjump .dash::after{content:"";position:absolute;inset:0;background:var(--redInk);
+  transform:scaleX(var(--wp,0));transform-origin:left}
+.speed{position:absolute;right:clamp(70px,9vw,120px);top:50%;z-index:5;
+  transform:translate3d(0,-50%,0);display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  opacity:0;will-change:opacity}
+.speed b{font-size:clamp(24px,4.6vw,40px);font-weight:700;letter-spacing:-.04em;color:var(--redInk);
+  font-variant-numeric:tabular-nums;line-height:1}
+.speed span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+/* ---------- station header ---------- */
+.topbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;z-index:6;
+  gap:clamp(11px,1.8vw,20px);padding:clamp(13px,2vh,22px) clamp(16px,4vw,48px);
+  background:linear-gradient(to bottom,var(--bg) 76%,rgba(0,0,0,0));opacity:0;will-change:opacity}
+.cnum{font-size:clamp(27px,4.4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.9;
+  color:var(--redInk);font-variant-numeric:tabular-nums;flex:none;min-width:1.5em}
+.cwhere{flex:1;min-width:0}
+.cwhere .loc{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+  margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cwhere .ttl{font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.kind{flex:none;align-self:center;font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:700;padding:11px 16px;border-radius:2px;white-space:nowrap}
+.kind.add{color:var(--greenInk);background:var(--greenSoft)}
+.kind.cut{color:var(--redInk);background:var(--redSoft)}
+.kind.mod{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+
+/* ---------- beat 3: the reason ---------- */
+/* Wide screens park it in the margin beside the text; narrow ones keep the bottom sheet. */
+.ctx{position:absolute;z-index:7;opacity:0;will-change:opacity,transform}
+.ctxlab{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  color:var(--mut);line-height:1.5;margin-bottom:12px}
+.ctxtx{font-family:var(--serif);font-size:13.2px;line-height:1.68;color:var(--mut);
+  overflow-y:auto;scrollbar-width:thin}
+.ctxtx::-webkit-scrollbar{width:5px}
+.ctxtx::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:3px}
+
+/* parked in the left-hand margin; left/width come from layout() */
+.ctx.side{top:50%;transform:translate3d(-18px,-50%,0)}
+.ctx.side .ctxin{padding:0}
+.ctx.side .ctxtx{max-height:62svh}
+.ctx.side.on{transform:translate3d(0,-50%,0)}
+
+/* narrow screens: rises from the bottom edge, on the page colour so the contract
+   scrolling underneath stays legible */
+.ctx.sheet{left:0;right:0;bottom:0;transform:translate3d(0,34px,0);
+  background:var(--bg);border-top:1px solid var(--line)}
+.ctx.sheet .ctxin{padding:20px clamp(16px,4vw,48px) 62px}
+.ctx.sheet .ctxtx{max-height:28svh}
+.ctx.sheet.on{transform:translate3d(0,0,0)}
+
+/* ---------- chrome ---------- */
+.hud{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.hud i{display:block;height:100%;background:var(--redInk);width:100%;
+  transform:scaleX(var(--prog,0));transform-origin:left;will-change:transform}
+/* A minimap of the whole contract: every paragraph is one illegible stroke, and the
+   places the project touches are struck in red (cut) and green (added). */
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:35;
+  opacity:0;transition:opacity .3s;cursor:pointer}
+.rail.on{opacity:1}
+.rail canvas{display:block;opacity:.34;transition:opacity .3s ease}
+.rail:hover canvas{opacity:.95}
+/* where the pointer is over the map, and what sits there */
+.maphover{position:absolute;left:-7px;right:-7px;height:1px;background:var(--ink);
+  opacity:0;pointer-events:none;top:0;transform:translateY(var(--hy,0px));transition:opacity .15s}
+.rail:hover .maphover{opacity:.5}
+.maptip{position:absolute;right:calc(100% + 12px);top:0;
+  transform:translateY(calc(var(--hy,0px) - 50%));
+  background:var(--card);border:1px solid var(--line);border-radius:2px;padding:8px 12px;
+  font-size:11.5px;line-height:1.45;white-space:nowrap;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .15s}
+.rail:hover .maptip{opacity:1}
+.maptip b{font-weight:700}
+.maptip i{font-style:normal;color:var(--mut)}
+.maptip .k{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:7px;
+  vertical-align:1px}
+
+.mapcur{position:absolute;left:-5px;right:-5px;height:2px;background:var(--ink);
+  opacity:.55;pointer-events:none;top:0;transform:translateY(var(--my,0px));
+  transition:opacity .3s ease}
+.rail:hover .mapcur{opacity:1}
+
+.skipbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:36;
+  display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:2px;padding:8px 10px;box-shadow:var(--shadow);opacity:0;transition:opacity .3s;pointer-events:none}
+.skipbar.on{opacity:1;pointer-events:auto}
+.skipbar button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:10px 16px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.skipbar button:hover{background:var(--grey)}
+.skipbar .pos{font-size:12px;color:var(--mut);padding:0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skipbar #btop,.skipbar #bbot{font-size:15px;line-height:1;padding:9px 13px}
+.themeToggle{position:fixed;right:13px;top:13px;z-index:50;width:34px;height:34px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow);border-radius:2px}
+
+/* ══════════════ DOCUMENT VIEW ══════════════ */
+/* The same contract without the scrollytelling: one plain page carrying every edit,
+   for reading rather than for being walked through. */
+#docview{display:none}
+#docview.on{display:block}
+.docwrap{max-width:760px;margin:0 auto;padding:0 28px 110px;position:relative}
+/* each change carries its motivation in the left margin, same as in the story */
+.chgwrap{position:relative}
+.docnote{position:absolute;right:calc(100% + 44px);top:3px;width:clamp(210px,19vw,330px);
+  font-family:var(--serif);font-size:13.2px;line-height:1.68;color:var(--mut)}
+.docnote .dlab{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:11px}
+@media (max-width:1300px){
+  .docnote{position:static;width:auto;margin:0 0 14px;padding-left:15px;
+    box-shadow:inset 2px 0 0 var(--line)}
+}
+.dochead{padding:clamp(70px,10vh,110px) 0 34px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.dochead h2{font-size:clamp(26px,4vw,40px);max-width:22ch;margin-bottom:16px}
+.dochead p{font-family:var(--serif);font-size:16px;line-height:1.62;color:var(--mut);max-width:62ch}
+.doclegend{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.doclegend span{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mut)}
+.doclegend i{width:11px;height:11px;border-radius:2px;flex:none}
+
+/* neutralise everything the stage needs and the reading page does not */
+.col.static{position:static;transform:none;width:auto;max-width:none;opacity:1;
+  filter:none;contain:none;will-change:auto}
+.col.static .band{filter:none!important;opacity:1!important}
+.col.static .tgt{--cut:1;--grow:1;margin-bottom:16px}
+.col.static .tgt ins{display:inline}
+.col.static .ins{height:auto;margin-bottom:16px}
+.col.static .insclip{position:static;height:auto;overflow:visible}
+.col.static .after{transform:none}
+.col.static .sig{transform:none!important}
+
+.chgtag{float:right;margin:2px 0 0 12px;font-family:var(--sans);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--grey);
+  padding:5px 9px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.chgtag:hover{color:#fff;background:var(--redInk)}
+
+.viewtoggle{position:fixed;left:13px;top:13px;z-index:50;display:flex;align-items:center;gap:9px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+  font:inherit;font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:2px;
+  box-shadow:var(--shadow)}
+.viewtoggle:hover{background:var(--grey)}
+.viewtoggle b{font-weight:700;color:var(--redInk)}
+
+/* ══════════════ OUTRO ══════════════ */
+.sec{padding:clamp(70px,11vh,130px) 0;border-top:1px solid var(--line)}
+.sechead{margin-bottom:44px}
+.sechead h2{font-size:clamp(27px,4.4vw,44px);max-width:20ch}
+.sechead .sub{margin-top:16px;font-family:var(--serif);font-size:17px;line-height:1.62;color:var(--mut);max-width:64ch}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:34px 36px;
+  box-shadow:inset 4px 0 0 var(--tc)}
+.theme h3{font-size:19px;margin-bottom:13px}
+.theme p{font-family:var(--serif);font-size:14.5px;line-height:1.62;color:var(--mut)}
+.theme .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.theme .tags b{font-size:11px;font-weight:600;padding:8px 12px;border-radius:2px;
+  background:var(--grey);color:var(--mut);cursor:pointer;font-variant-numeric:tabular-nums}
+.theme .tags b:hover{background:var(--tc);color:#fff}
+.obs{display:grid;gap:14px;max-width:88ch}
+.ob{display:flex;gap:20px;background:var(--card);border:1px solid var(--line);
+  border-radius:2px;box-shadow:inset 4px 0 0 var(--amber);padding:30px 34px}
+.ob i{flex:none;font-style:normal;font-weight:700;color:var(--amber);font-size:14px;font-variant-numeric:tabular-nums}
+.ob p{font-family:var(--serif);font-size:14.5px;line-height:1.66}
+table.idx{width:100%;border-collapse:collapse;font-size:13.5px}
+table.idx th{text-align:left;padding:17px 20px;background:var(--red);color:#fff;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+table.idx td{padding:17px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+table.idx tr{cursor:pointer}
+table.idx tr:hover td{background:var(--grey)}
+table.idx td.n{font-variant-numeric:tabular-nums;color:var(--redInk);font-weight:700;width:40px}
+table.idx td.k{width:104px}
+table.idx td.w{font-weight:600}
+table.idx td.d{color:var(--mut);font-family:var(--serif);line-height:1.55}
+.kp{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:7px 11px;
+  border-radius:2px;white-space:nowrap;display:inline-block}
+.kp.add{color:var(--greenInk);background:var(--greenSoft)}
+.kp.cut{color:var(--redInk);background:var(--redSoft)}
+.kp.mod{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:2px}
+.foot{padding:52px 0 90px;color:var(--mut);font-size:13px;line-height:1.75;border-top:1px solid var(--line)}
+.foot b{color:var(--ink)}
+
+@media (max-width:900px){
+  .rail{display:none}
+  .speed{display:none}
+  .col{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scrollcue .arw::after{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<button class="viewtoggle" id="vt">Document integral</button>
+<button class="themeToggle" id="tt" title="Comută tema">◐</button>
+<div class="hud"><i id="hudbar"></i></div>
+<div class="rail" id="rail"><canvas id="mapc"></canvas><i class="mapcur" id="mapcur"></i>
+  <i class="maphover" id="maphover"></i><span class="maptip" id="maptip"></span></div>
+<div class="skipbar" id="skipbar">
+  <button id="btop" title="La început">⤒</button>
+  <button id="bprev">‹ Anterioara</button>
+  <span class="pos" id="spos">1 / 74</span>
+  <button id="bnext">Următoarea ›</button>
+  <button id="bbot" title="La final">⤓</button>
+</div>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<div class="wrap">
+<section class="intro">
+  <div class="kicker">Tabel comparativ · 7 august 2026 · CNAS Transparență</div>
+  <h1>221 de articole. <em>74 de mișcări.</em></h1>
+  <p class="lede">Acesta este Contractul-cadru pe 2023–2026 — documentul care spune cine, cu ce condiții
+    și pe ce bani intră în relație contractuală cu casele de asigurări de sănătate. Are
+    <b id="npar">2.648</b> de paragrafe. Aproape niciunul nu se schimbă.</p>
+  <p class="lede">Proiectul de hotărâre pus în transparență de CNAS atinge exact 74 de locuri. Mai jos
+    curge contractul întreg, iar modificările se produc chiar în textul lui: ce se taie e barat cu roșu,
+    ce se adaugă crește în verde între paragrafe. Între două modificări textul trece în viteză —
+    o secundă–două de derulare și sunteți la următoarea.</p>
+
+  <div class="docref"><b>Proiect:</b> <span id="fulltitle"></span></div>
+
+  <div class="statline">
+    <div class="stat"><div class="n" id="s0">74</div><div class="l">modificări în total</div></div>
+    <div class="stat add"><div class="n" id="s1">38</div><div class="l">adăugiri</div></div>
+    <div class="stat mod"><div class="n" id="s2">32</div><div class="l">înlocuiri</div></div>
+    <div class="stat cut"><div class="n" id="s3">4</div><div class="l">eliminări</div></div>
+  </div>
+
+  <div class="legend">
+    <span class="lg a"><i></i> Verde — paragraf nou, crește în text</span>
+    <span class="lg c"><i></i> Roșu — text existent, barat</span>
+    <span class="lg m"><i></i> Chihlimbar — înlocuire: întâi bararea, apoi textul nou</span>
+  </div>
+
+  <div class="scrollcue"><span class="arw"></span>
+    <span>Derulați — sau folosiți <b>↑ ↓</b> pentru a înainta pas cu pas și <b>← →</b> pentru a sări
+      direct la modificarea anterioară/următoare. La a treia oprire apare motivarea din nota de fundamentare.</span></div>
+</section>
+</div>
+
+<!-- ═══════════ FILM ═══════════ -->
+<section id="film">
+  <div id="stage">
+    <div class="colview"><div class="col" id="col"></div></div>
+
+    <div class="warphud" id="warphud">
+      <div class="warpjump"><span id="wfrom"></span><span class="dash" id="wdash"></span><span class="to" id="wto"></span></div>
+    </div>
+    <div class="speed" id="speedbox"><b id="wspeed">0</b><span>paragrafe / sec</span></div>
+
+    <div class="topbar" id="topbar">
+      <div class="cnum" id="cnum">1</div>
+      <div class="cwhere"><div class="loc" id="cloc"></div><div class="ttl" id="cttl"></div></div>
+      <div class="kind add" id="ckind">Adăugire</div>
+    </div>
+
+    <div class="ctx sheet" id="ctx"><div class="ctxin">
+      <div class="ctxlab">Nota de<br>fundamentare</div>
+      <div class="ctxtx" id="ctxtx"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════════ DOCUMENT VIEW ═══════════ -->
+<section id="docview">
+  <div class="docwrap">
+    <div class="dochead">
+      <div class="kicker">Contractul-cadru cu modificările propuse</div>
+      <h2>Documentul integral, cu cele 74 de mișcări la locul lor</h2>
+      <p>Textul complet al anexei nr. 2 — 2.648 de paragrafe — cu fiecare modificare aplicată
+         în text: ce se taie apare barat cu roșu, ce se adaugă apare în verde. Click pe numărul
+         unei modificări deschide povestea la momentul respectiv.</p>
+      <div class="doclegend">
+        <span><i style="background:var(--redInk)"></i> text tăiat</span>
+        <span><i style="background:var(--greenInk)"></i> text adăugat</span>
+        <span><i style="background:var(--amber)"></i> înlocuire</span>
+      </div>
+    </div>
+    <div class="col static" id="doccol"></div>
+  </div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<div class="wrap">
+
+<section class="sec" id="teme">
+  <div class="sechead">
+    <div class="kicker">Ce leagă cele 74 de mișcări</div>
+    <h2>Opt fire care traversează contractul</h2>
+    <p class="sub">Citite una câte una, modificările par mărunte. Grupate, se văd deciziile de fond:
+      ce serviciu nou se creează, ce se digitalizează, cum se plătesc spitalele și cine răspunde
+      când regula nu e respectată.</p>
+  </div>
+  <div class="themes" id="themes"></div>
+</section>
+
+<section class="sec" id="obs">
+  <div class="sechead">
+    <div class="kicker">Ce nu se leagă</div>
+    <h2>Cinci observații de tehnică legislativă</h2>
+    <p class="sub">Probleme de redactare și de coerență identificate în proiect — numerotări care nu
+      corespund formei consolidate, erori materiale, formulări redundante și o dată de intrare
+      în vigoare lăsată nedeterminată.</p>
+  </div>
+  <div class="obs" id="obslist"></div>
+</section>
+
+<section class="sec" id="index">
+  <div class="sechead">
+    <div class="kicker">Index</div>
+    <h2>Toate cele 74, pe scurt</h2>
+    <p class="sub">Click pe orice rând pentru a reveni în poveste la modificarea respectivă.</p>
+  </div>
+  <div class="tblwrap"><table class="idx"><thead><tr>
+    <th>Nr.</th><th>Tip</th><th>Prevederea modificată</th><th>Ce se schimbă</th>
+  </tr></thead><tbody id="idxbody"></tbody></table></div>
+</section>
+
+<footer class="foot">
+  <p><b>Surse.</b> Forma în vigoare a contractului: <i>Contract-cadru din 2023 care reglementează
+  condiţiile acordării asistenţei medicale, a medicamentelor şi a dispozitivelor medicale în cadrul
+  sistemului de asigurări sociale de sănătate</i> (anexa nr. 2 la HG nr. 521/2023), versiune consolidată
+  la 16 ianuarie 2026 — 2.648 de paragrafe, 234 de articole, 14 capitole, redate integral în derulare.
+  Modificările, încadrarea și motivările: tabelul comparativ al proiectului de HG pus în transparență
+  decizională de CNAS, 7 august 2026, împreună cu nota de fundamentare a proiectului.</p>
+  <p style="margin-top:14px"><b>Cum se citește.</b> Fiecare modificare are trei opriri: textul în vigoare,
+  mișcarea propriu-zisă produsă chiar în contract (roșu barat = se taie, verde crescând = se adaugă),
+  apoi motivarea din nota de fundamentare. Codul de culori și antetul roșu sunt preluate din tabelul
+  comparativ. Cele patru modificări din anexa nr. 1 (pachetele de servicii) nu au text în vigoare
+  afișabil — documentul-sursă conține numai anexa nr. 2 —, așa că forma actuală e reconstituită din
+  nota de fundamentare și apare ca text de context.</p>
+</footer>
+
+</div>
+
+<script>
+const DATA = __DATA__;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const P = DATA.P, K = DATA.K, CH = DATA.changes, N = CH.length;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KIND_RO = {add:'Adăugire', cut:'Eliminare', mod:'Înlocuire'};
+
+$('#tt').onclick = () => {
+  const c = document.documentElement.getAttribute('data-theme')
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', c === 'dark' ? 'light' : 'dark');
+  if (typeof drawMap === 'function') drawMap();
+};
+$('#fulltitle').textContent = DATA.title;
+$('#npar').textContent = DATA.stats.paragraphs.toLocaleString('ro-RO');
+$('#s0').textContent = DATA.stats.total; $('#s1').textContent = DATA.stats.add;
+$('#s2').textContent = DATA.stats.mod;   $('#s3').textContent = DATA.stats.cut;
+
+/* ---------- timeline: a run-up, then three beats, per change ---------- */
+/* The run-up is scaled to how much contract is actually being crossed, so a jump of
+   270 paragraphs takes real time to travel and reads as distance covered — the crude
+   buckets it replaced made the longest stretches disappear in a blink. */
+function warpUnits(c){
+  const paras = c.a0 >= 0 ? Math.max(0, c.a0 - c.w0) : 0;
+  return 0.35 + Math.min(3.0, paras / 55);
+}
+const SEG = CH.map(c => { const w = warpUnits(c); return {w, total: w + 3}; });
+const START = []; let acc = 0;
+SEG.forEach(s => { START.push(acc); acc += s.total; });
+const TOTAL_UNITS = acc;
+
+const film = $('#film'), stage = $('#stage'), col = $('#col');
+const warphud = $('#warphud'), speedbox = $('#speedbox');
+const topbar = $('#topbar'), ctx = $('#ctx'), ctxtx = $('#ctxtx');
+const cnum = $('#cnum'), cloc = $('#cloc'), cttl = $('#cttl'), ckind = $('#ckind');
+const wfrom = $('#wfrom'), wto = $('#wto'), wdash = $('#wdash');
+const wspeed = $('#wspeed');
+const rail = $('#rail'), hudbar = $('#hudbar'), skipbar = $('#skipbar'), spos = $('#spos');
+
+let UNIT = 420, FILM_H = 0, VH = 800, VW = 1200, SIDE = false, colW = 860, colX = 0, headH = 80;
+function layout(){
+  VH = innerHeight; VW = innerWidth;
+  UNIT = Math.max(440, Math.min(700, Math.round(VH * 0.72)));
+  FILM_H = Math.round(TOTAL_UNITS * UNIT) + VH;
+  film.style.height = FILM_H + 'px';
+  /* The contract always sits in the middle of the screen. The note is a margin note
+     when the leftover margin can hold one, and rises from the bottom when it can't. */
+  colW = Math.min(760, VW - 72);
+  colX = Math.max(20, Math.round((VW - colW) / 2));
+  col.style.setProperty('--cw', colW + 'px');
+  col.style.setProperty('--cx', colX + 'px');
+
+  const noteW = Math.min(360, colX - 44 - 24);
+  SIDE = noteW >= 200;
+  ctx.className = 'ctx ' + (SIDE ? 'side' : 'sheet');
+  if (SIDE){
+    ctx.style.left = Math.round(colX - 44 - noteW) + 'px';
+    ctx.style.width = noteW + 'px';
+  } else {
+    ctx.style.left = ''; ctx.style.width = '';
+  }
+  headH = topbar.offsetHeight || 80;
+}
+layout();
+
+/* ---------- the minimap ---------- */
+const mapc = $('#mapc'), mapcur = $('#mapcur');
+const MAPW = 48;
+let MAPH = 600;
+
+/* mark every paragraph the project touches: 1 = struck, 2 = something added after it */
+const MARK = new Uint8Array(P.length);
+const OWNER = new Int16Array(P.length).fill(-1);   /* paragraph -> change it belongs to */
+const ANCHOR = CH.map((c, ci) => {
+  if (c.a0 < 0) return 0;
+  const anchor = c.hi.length ? c.hi[c.hi.length - 1] : c.a1 - 1;
+  if (c.kind !== 'add') for (const h of c.hi){ MARK[h] = 1; if (OWNER[h] < 0) OWNER[h] = ci; }
+  if (c.kind !== 'cut' && !MARK[anchor]) MARK[anchor] = 2;
+  if (OWNER[anchor] < 0) OWNER[anchor] = ci;
+  return c.hi.length ? c.hi[0] : c.a0;
+});
+
+/* article headings, for telling the reader what is under the pointer */
+const ARTS = [];
+for (let i = 0; i < P.length; i++) if (K[i] === 'a') ARTS.push([i, P[i]]);
+function artAt(para){
+  let lo = 0, hi = ARTS.length - 1, r = null;
+  while (lo <= hi){ const m = (lo + hi) >> 1;
+    if (ARTS[m][0] <= para){ r = ARTS[m][1]; lo = m + 1; } else hi = m - 1; }
+  return r || 'Începutul contractului';
+}
+
+/* Wrap the document into notional lines so the map reads like justified type:
+   every line runs the full measure except the last of each paragraph. */
+const CPL = 88;
+const lineFill = [], lineMark = [], lineChap = [];
+for (let i = 0; i < P.length; i++){
+  const len = P[i].length || 1;
+  const n = Math.max(1, Math.ceil(len / CPL));
+  const rem = len - (n - 1) * CPL;
+  for (let k = 0; k < n; k++){
+    lineFill.push(k === n - 1 ? Math.max(.14, rem / CPL) : 1);
+    lineMark.push(MARK[i]);
+    lineChap.push(k === 0 && K[i] === 'c' ? 1 : 0);
+  }
+}
+
+function drawMap(){
+  MAPH = Math.max(300, Math.min(720, VH - 170));
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  mapc.width = Math.round(MAPW * dpr); mapc.height = Math.round(MAPH * dpr);
+  mapc.style.width = MAPW + 'px'; mapc.style.height = MAPH + 'px';
+  const g = mapc.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, MAPW, MAPH);
+
+  const cs = getComputedStyle(document.body);
+  const ink = cs.getPropertyValue('--ink').trim() || '#16181D';
+  const red = cs.getPropertyValue('--redInk').trim() || '#C8102E';
+  const green = cs.getPropertyValue('--greenInk').trim() || '#0E7A4A';
+  const per = lineFill.length / MAPH;
+
+  for (let r = 0; r < MAPH; r++){
+    const a = Math.floor(r * per), b = Math.min(lineFill.length, Math.floor((r + 1) * per) + 1);
+    if (a >= lineFill.length) break;
+    let mark = 0, chapter = false;
+    for (let i = a; i < b; i++){
+      if (lineMark[i] === 1) mark = 1; else if (lineMark[i] === 2 && mark !== 1) mark = 2;
+      if (lineChap[i]) chapter = true;
+    }
+    const w = 3 + lineFill[a] * (MAPW - 6);
+    if (chapter){ g.fillStyle = ink; g.globalAlpha = .22; g.fillRect(0, r, MAPW, 1); }
+    if (mark){
+      g.fillStyle = mark === 1 ? red : green; g.globalAlpha = .9;
+      g.fillRect(2, r, Math.max(w, MAPW * .5), 1);
+    } else {
+      g.fillStyle = ink; g.globalAlpha = .3;
+      g.fillRect(2, r, w, 1);
+    }
+  }
+  g.globalAlpha = 1;
+}
+
+drawMap();
+
+/* ---------- hovering the map ---------- */
+const maphover = $('#maphover'), maptip = $('#maptip');
+const KIND_COLOR = {add:'var(--greenInk)', cut:'var(--redInk)', mod:'var(--amber)'};
+let sHoverY = -1;
+
+/* the paragraph under the pointer, and the change a click would take you to */
+function mapProbe(clientY){
+  const y = Math.max(0, Math.min(MAPH, clientY - mapc.getBoundingClientRect().top));
+  const para = Math.max(0, Math.min(P.length - 1, Math.round(y / MAPH * P.length)));
+  const band = Math.ceil(P.length / MAPH) + 1;          /* what this row actually covers */
+  let owner = -1;
+  for (let k = Math.max(0, para - band); k <= Math.min(P.length - 1, para + band); k++)
+    if (OWNER[k] >= 0){ owner = OWNER[k]; break; }
+  let nearest = 0, best = Infinity;
+  for (let k = 0; k < ANCHOR.length; k++){
+    const d = Math.abs(ANCHOR[k] - para);
+    if (d < best){ best = d; nearest = k; }
+  }
+  return {y, para, owner, nearest};
+}
+
+rail.addEventListener('mousemove', e => {
+  const {y, para, owner} = mapProbe(e.clientY);
+  const ry = Math.round(y);
+  if (ry === sHoverY) return;
+  sHoverY = ry;
+  maphover.style.setProperty('--hy', ry + 'px');
+  maptip.style.setProperty('--hy', ry + 'px');
+  /* the tip says exactly where a click lands: in the document, this spot; in the
+     story, the change the timeline can actually stop at */
+  const here = '<b>' + esc(artAt(para)) + '</b>';
+  if (inDoc){
+    const c = owner >= 0 ? CH[owner] : null;
+    maptip.innerHTML = here + (c
+      ? '<br><span class="k" style="background:' + KIND_COLOR[c.kind] + '"></span>' +
+        '<i>nr. ' + c.n + ' · ' + esc(KIND_RO[c.kind]) + '</i>'
+      : '<br><i>fără modificări aici</i>');
+  } else {
+    const gi = owner >= 0 ? owner : mapProbe(e.clientY).nearest;
+    const c = CH[gi];
+    maptip.innerHTML = here +
+      '<br><span class="k" style="background:' + KIND_COLOR[c.kind] + '"></span>' +
+      '<i>' + (owner >= 0 ? '' : '→ ') + 'nr. ' + c.n + ' · ' + esc(KIND_RO[c.kind]) + '</i>';
+  }
+});
+rail.addEventListener('mouseleave', () => { sHoverY = -1; });
+
+/* click anywhere on the map to jump to the nearest change */
+rail.addEventListener('click', e => {
+  const {para, owner, nearest} = mapProbe(e.clientY);
+  if (inDoc){
+    /* land on the exact spot in the document, smoothly */
+    let lo = 0;
+    for (let k = 0; k < docIndex.length; k++) if (docIndex[k][1] <= para) lo = k;
+    scrollTo({top: Math.max(0, docIndex[lo][0] - VH * 0.25), behavior: 'smooth'});
+    return;
+  }
+  goTo(owner >= 0 ? owner : nearest, 1.2);        /* tweened, never a cut */
+});
+
+/* ---------- text helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+const MARKER = /^(\([0-9]{1,3}[¹²³⁴⁵]?\)|[a-zșşțţăâî]{1,2}[¹²³]?\))(?=\S)/;
+function prettyRaw(t){ return t.replace(MARKER, '$1 '); }   /* "g)să elibereze…" -> "g) să…" */
+function pretty(t){ return esc(prettyRaw(t)); }
+function artLabel(a){ return 'Art. ' + String(a).replace(/^(\d+)1$/, '$1¹'); }
+
+/* ---------- inline redline ----------
+   The table quotes the new wording and writes (…) wherever the old text carries on
+   unchanged, so a plain LCS marks those elided stretches as deleted — that is what
+   made whole paragraphs look struck out. Deleted runs longer than KEEPRUN words are
+   those elisions, and get put back as untouched context. */
+/* 20 words: long enough that a real edit is never swallowed, short enough that the
+   (…) elisions — which run to hundreds of words — are still recognised as context. */
+const KEEPRUN = 20;
+function words(t){ return t.match(/\S+/g) || []; }
+function key(w){ return w.replace(/[^0-9a-zA-ZăâîșşțţĂÂÎȘŞȚŢ,.]/g, '').toLowerCase(); }
+
+function lcsOps(a, b){
+  const na = a.map(key), nb = b.map(key), n = na.length, m = nb.length;
+  /* DP table of common-suffix lengths, walked forward to emit the opcodes */
+  const dp = new Int32Array((n + 1) * (m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i * (m + 1) + j] = na[i] === nb[j]
+        ? dp[(i + 1) * (m + 1) + j + 1] + 1
+        : Math.max(dp[(i + 1) * (m + 1) + j], dp[i * (m + 1) + j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m){
+    if (na[i] === nb[j]) out.push([' ', a[i++], j++]);
+    else if (dp[(i + 1) * (m + 1) + j] >= dp[i * (m + 1) + j + 1]) out.push(['-', a[i++]]);
+    else out.push(['+', b[j++]]);
+  }
+  while (i < n) out.push(['-', a[i++]]);
+  while (j < m) out.push(['+', b[j++]]);
+  return out;
+}
+
+function soften(ops){
+  const res = [];
+  for (let i = 0; i < ops.length; ){
+    if (ops[i][0] === '-'){
+      let j = i; while (j < ops.length && ops[j][0] === '-') j++;
+      const run = ops.slice(i, j);
+      if (run.length > KEEPRUN) for (const r of run) res.push([' ', r[1]]);
+      else res.push(...run);
+      i = j;
+    } else res.push(ops[i++]);
+  }
+  return res;
+}
+
+/* -> HTML for the redlined paragraph, or null when no confident diff exists */
+function redline(c){
+  if (!c.hi.length) return null;
+  const old = c.hi.map(k => prettyRaw(P[k])).join(' ');
+  const qs = c.proposed.match(/„([^”]{15,})”/g);
+  if (!qs) return null;
+  let q = qs.map(x => x.slice(1, -1)).sort((a, b) => b.length - a.length)[0];
+  q = prettyRaw(q.replace(/\(\s*(…|\.\.\.)\s*\)/g, ' ').trim());
+  const a = words(old), b = words(q);
+  if (!a.length || !b.length || a.length > 900 || b.length > 900) return null;
+
+  const ops = soften(lcsOps(a, b));
+  let del = 0, ins = 0, keep = 0;
+  for (const o of ops) o[0] === '-' ? del++ : o[0] === '+' ? ins++ : keep++;
+  /* nothing to show, or so much is struck that we are back to crossing out everything */
+  if (!(del + ins) || del / Math.max(1, del + keep) >= 0.5) return null;
+
+  const groups = [];
+  for (const [op, w] of ops){
+    const last = groups[groups.length - 1];
+    if (!last || last.op !== op) groups.push({op, ws: [w]}); else last.ws.push(w);
+  }
+  return groups.map(g => {
+    const t = esc(g.ws.join(' '));
+    return g.op === '-' ? '<del>' + t + '</del>'
+         : g.op === '+' ? '<ins>' + t + '</ins>' : t;
+  }).join(' ');
+}
+function capLabel(t){ return t.replace(/^CAPITOLUL\s+([IVXL]+):/, 'Capitolul $1 — '); }
+function line(i, cls){
+  const k = K[i], t = P[i];
+  if (k === 'c') return '<p class="cap">' + esc(capLabel(t)) + '</p>';
+  if (k === 's') return '<p class="sec">' + esc(t.replace(/^SEC[ŢT]IUNEA\s+(\d+):/, '$1. ')) + '</p>';
+  if (k === 'a') return '<p class="art zone">' + esc(t) + '</p>';
+  return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + pretty(t) + '</p>';
+}
+
+/* Where a strikethrough belongs inside a line box, from the font's own metrics. */
+let _mctx = null;
+function strikeGeometry(el){
+  const cs = getComputedStyle(el);
+  const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.7;
+  try {
+    _mctx = _mctx || document.createElement('canvas').getContext('2d');
+    _mctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    const m = _mctx.measureText('x'), f = _mctx.measureText('Hxg');
+    const asc = f.fontBoundingBoxAscent, desc = f.fontBoundingBoxDescent, xh = m.actualBoundingBoxAscent;
+    if (asc > 0 && desc >= 0 && xh > 0){
+      const sy = (lh - (asc + desc)) / 2 + asc - xh / 2;
+      if (sy > 2 && sy < lh - 2) return {lh, sy: +sy.toFixed(2)};
+    }
+  } catch (e) {}
+  return {lh, sy: +(lh * 0.56).toFixed(2)};
+}
+
+/* ---------- build one change ---------- */
+let cur = -1, startY = 0, readY = 0, editY = 0, hasRL = false;
+let insClip = null, insH = 0, insTop = 0, afterEl = null, tgtEls = [], ctxH = 0;
+
+function render(i){
+  const c = CH[i];
+  const hi = new Set(c.hi);
+  /* a replacement is redlined inside the sentence when the diff is confident */
+  const rl = (c.kind === 'mod' || c.kind === 'cut') ? redline(c) : null;
+  hasRL = !!rl;
+  const insLabel = c.kind === 'cut' ? 'Motivul eliminării'
+                 : (c.kind === 'add' ? 'Text nou' : 'Text nou, în locul celui barat');
+  const insBlock =
+    '<div class="ins' + (c.kind === 'cut' ? ' isCut' : '') + ' zone" id="ins">' +
+      '<div class="insclip" id="insclip"><div class="insin blk on">' +
+        '<span class="lab"><b class="sig">' + (c.kind === 'cut' ? '–' : '+') + '</b>' + insLabel + '</span>' +
+        '<p>' + pretty(c.proposed).replace(/\n/g, '<br>') + '</p>' +
+      '</div></div></div>';
+  const tgtLabel = c.kind === 'cut' ? 'Text eliminat' : 'Text barat, se înlocuiește';
+
+  /* Untouched paragraphs are grouped into bands so a single class can soften them;
+     the paragraphs actually being changed stay outside any band, and stay sharp. */
+  let html = '', band = [];
+  const flush = () => { if (band.length){ html += '<div class="band">' + band.join('') + '</div>'; band = []; } };
+
+  if (c.a0 >= 0){
+    for (let k = c.w0; k < c.a0; k++) band.push(line(k));       /* the run-up */
+    let atArticleStart = true;
+    const anchor = c.hi.length ? c.hi[c.hi.length - 1] : c.a1 - 1;
+    for (let k = c.a0; k < c.a1; k++){
+      if (hi.has(k)){
+        if (rl){
+          /* the whole touched passage becomes one redlined block, once */
+          if (k === c.hi[0]){
+            flush();
+            html += '<p class="tgt blk zone">' +
+                    '<span class="tlab"><b class="sig">±</b>' +
+                    (c.kind === 'cut' ? 'Text eliminat' : 'Text modificat') + '</span>' +
+                    '<span class="rl">' + rl + '</span></p>';
+          }
+        } else {
+          flush();
+          html += '<p class="tgt blk zone">' +
+                  (c.kind !== 'add' ? '<span class="tlab"><b class="sig">–</b>' + tgtLabel + '</span>' : '') +
+                  '<span class="strike">' + pretty(P[k]) + '</span></p>';
+        }
+      } else {
+        let h = line(k);
+        if (atArticleStart){ h = h.replace(/^<p/, '<p id="artstart"'); atArticleStart = false; }
+        band.push(h);
+      }
+      if (k === anchor){
+        flush();
+        if (!rl) html += insBlock;              /* an inline redline needs no second block */
+        html += '<div class="after" id="after">';
+      }
+    }
+    for (let k = c.a1; k < c.t1; k++) band.push(line(k));       /* and the document goes on */
+    flush();
+    html += '</div>';
+  } else {
+    /* anexa nr. 1 — no text in the source document */
+    html += '<p class="art zone">' + esc(c.new ? 'Articol nou, după ' + c.after : c.where) + '</p>';
+    html += '<p class="zone">' + pretty(c.current) + '</p>';
+    html += insBlock + '<div class="after" id="after"></div>';
+  }
+  col.innerHTML = html;
+
+  /* one measuring pass per change, never per frame */
+  const ins = col.querySelector('#ins');
+  insClip = col.querySelector('#insclip');
+  afterEl = col.querySelector('#after');
+  tgtEls = [...col.querySelectorAll('.tgt')];
+  insH = insClip ? insClip.firstElementChild.offsetHeight : 0;
+  insTop = ins ? ins.offsetTop
+         : (tgtEls[0] ? tgtEls[0].offsetTop + tgtEls[0].offsetHeight : 0);
+
+  const topEl = tgtEls[0] || ins;
+  const topY = topEl ? topEl.offsetTop : 0;
+  /* rest the edit a third of the way down — higher when the changed text is long,
+     but never tucked under the header bar */
+  const region = Math.max(0, insTop - topY);
+  const perch = region > VH * 0.34 ? 0.11 : 0.28;
+  editY = Math.round(Math.max(VH * perch, headH + 36)) - topY;
+
+  /* The run-up lands on the head of the article, not on the change, so the article
+     can be read from its opening line before anything moves. */
+  const startEl = col.querySelector('#artstart');
+  const artTop = startEl ? Math.min(startEl.offsetTop, topY) : topY;
+  readY = Math.round(Math.max(VH * 0.15, headH + 30)) - artTop;
+  if (readY < editY) readY = editY;          /* never scroll backwards into the run-up */
+
+  startY = (c.a0 - c.w0) > 0 ? Math.round(VH * 0.62) : readY + Math.round(VH * 0.3);
+
+  const st = col.querySelector('.strike, .rl');
+  if (st){
+    const g = strikeGeometry(st);
+    col.querySelectorAll('.tgt').forEach(e => {
+      e.style.setProperty('--lh', g.lh + 'px');
+      e.style.setProperty('--sy', g.sy + 'px');
+    });
+  }
+
+  cnum.textContent = c.n;
+  cloc.textContent = [c.cap.replace(/^CAPITOLUL\s+[IVXL]+:/, ''), c.sec.replace(/^SEC[ŢT]IUNEA\s+\d+:/, '')]
+    .filter(Boolean).join(' · ');
+  cttl.textContent = c.where;
+  ckind.className = 'kind ' + c.kind;
+  ckind.textContent = KIND_RO[c.kind];
+  ctxtx.textContent = c.nota || '—';
+  ctxH = 0;                                   /* re-measured when the note first opens */
+  spos.textContent = c.n + ' / ' + N;
+
+
+  wfrom.textContent = c.wf || '';
+  wto.textContent = c.art ? artLabel(c.art) : 'Anexa 1';
+}
+
+/* ---------- the scroll engine ----------
+   One pass, writes only. Every read (offsets, heights) happens in render(). */
+let lastY = 0, lastT = 0, smooth = 0;
+let sWarp = -1, sTop = -1, sCtx = -1, sShift = -1, sSpeed = -1, sColOp = -1;
+let sDof = null, sBlur = -1, sMy = -1;
+
+function frame(u){
+  const rect = film.getBoundingClientRect();
+  const inFilm = rect.top <= 0 && rect.bottom > VH;
+  if (rail.classList.contains('on') !== inFilm){
+    rail.classList.toggle('on', inFilm);
+    skipbar.classList.toggle('on', inFilm);
+  }
+  if (rect.top > 0 && rect.bottom > VH){ hudbar.style.setProperty('--prog', 0); return; }
+
+  hudbar.style.setProperty('--prog', Math.min(1, u / TOTAL_UNITS).toFixed(4));
+
+  let i = 0;
+  while (i < N - 1 && u >= START[i + 1]) i++;
+  const local = u - START[i], seg = SEG[i], c = CH[i];
+  if (i !== cur){ cur = i; render(i); }
+
+  /* slide the marker down the minimap as the document goes by */
+  const focusPara = c.a0 < 0 ? (i ? ANCHOR[i - 1] : 0) : (c.hi.length ? c.hi[0] : c.a0);
+  const travelled = local < seg.w && seg.w > 0
+    ? c.w0 + (focusPara - c.w0) * clamp(local / seg.w)
+    : focusPara;
+  const my = Math.round(travelled / P.length * MAPH);
+  if (my !== sMy){ mapcur.style.setProperty('--my', my + 'px'); sMy = my; }
+
+  let ty, warpOp, topOp, ctxOp, dof, blur = 0, shift = 0, colOp = 1;
+
+  if (local < seg.w){
+    /* ── the run-up ── */
+    /* Decelerating, not ease-in-out: the run-up is already at full speed on its first
+       frame, so the cut from the previous change is hidden behind the motion instead
+       of sitting still on screen. The column also fades up over that first moment. */
+    const p = seg.w > 0 ? clamp(local / seg.w) : 1;
+    ty = startY + (readY - startY) * easeOut(p);
+    colOp = 0.15 + 0.85 * clamp(p / 0.12);
+    wdash.style.setProperty('--wp', p.toFixed(3));
+
+    const now = performance.now(), dt = Math.min(120, Math.max(16, now - lastT));
+    const dy = Math.abs(ty - lastY); lastY = ty; lastT = now;
+    smooth = smooth * 0.82 + ((dy / dt) * 1000) * 0.18;
+    const pps = Math.round(Math.min(9999, smooth / 34));
+    if (pps !== sSpeed){ wspeed.textContent = pps; sSpeed = pps; }
+
+    const land = clamp((p - 0.78) / 0.22);
+    warpOp = 1 - land; topOp = land; dof = false;
+    ctxOp = 0;
+    /* motion blur, quantised to whole pixels so it re-rasterises a handful of times
+       across a run-up rather than on every frame */
+    blur = RM ? 0 : Math.min(3, Math.round(smooth / 1500));
+    if (insClip){ insClip.style.setProperty('--h', '0px'); insClip.style.setProperty('--wipe', 0); }
+  } else {
+    /* ── the station ── */
+    smooth = 0; sSpeed = -1;
+    const bt = local - seg.w;
+    const b1 = clamp(bt / 0.9);
+    const b2 = clamp((bt - 1) / 0.9);
+    const b3 = clamp((bt - 2) / 0.75);
+
+    warpOp = 0; topOp = 1; blur = 0; colOp = 1;
+    dof = b1 > 0.34;                                  /* the surroundings soften once */
+
+    const cut = c.kind === 'add' ? 0
+              : (c.kind === 'cut' ? easeInOut(clamp((b2 - .30) / .50))
+                                  : easeInOut(clamp((b2 - .30) / .32)));
+    const grow = c.kind === 'cut' ? easeOut(clamp((b2 - .68) / .32))
+               : (c.kind === 'add' ? easeOut(clamp((b2 - .26) / .60))
+                                   : easeOut(clamp((b2 - .62) / .38)));
+
+    const lit = c.kind === 'add' ? 'litg' : (hasRL && c.kind === 'mod' ? 'litm' : 'lit');
+    /* with an inline redline only the struck words fade, never the whole paragraph */
+    const dimAll = !hasRL && cut > 0;
+    for (let k = 0; k < tgtEls.length; k++){
+      const el = tgtEls[k];
+      if ((b1 > .05) !== el.classList.contains(lit)) el.classList.toggle(lit, b1 > .05);
+      if (dimAll !== el.classList.contains('cutting')) el.classList.toggle('cutting', dimAll);
+      const editing = b2 > .02;
+      if (editing !== el.classList.contains('editing')) el.classList.toggle('editing', editing);
+      el.style.setProperty('--cut', cut.toFixed(3));
+      el.style.setProperty('--grow', grow.toFixed(3));
+      el.style.setProperty('--minus', clamp((b2 - .12) / .2).toFixed(3));
+    }
+    if (insClip){
+      shift = grow * insH;
+      insClip.style.setProperty('--h', shift.toFixed(1) + 'px');
+      insClip.style.setProperty('--wipe', grow.toFixed(3));
+      insClip.style.setProperty('--plus', clamp((grow - .10) / .22).toFixed(3));
+    }
+
+    ctxOp = clamp(b3 / 0.22);
+    /* hold on the opening of the article through the first beat, then move down to
+       the passage being changed as the second beat starts */
+    ty = readY + (editY - readY) * easeInOut(clamp(b2 / 0.32));
+    /* Keep the new text in view as it opens — and, on narrow screens where the note
+       is a bottom sheet, clear of the note as well. */
+    if (!SIDE && b3 > 0 && !ctxH) ctxH = ctx.offsetHeight;
+    const floor = (!SIDE && b3 > 0) ? (VH - 60 - ctxH - 18) : (VH - 26);
+    const over = (ty + insTop + shift) - floor;
+    if (over > 0) ty -= over;
+  }
+
+  /* writes, each guarded so an unchanged value never touches the style system */
+  col.style.setProperty('--cy', ty.toFixed(1) + 'px');
+  if (afterEl && shift !== sShift){ afterEl.style.setProperty('--shift', shift.toFixed(1) + 'px'); sShift = shift; }
+  if (warpOp !== sWarp){ warphud.style.opacity = warpOp.toFixed(3); speedbox.style.opacity = warpOp.toFixed(3); sWarp = warpOp; }
+  if (topOp !== sTop){ topbar.style.opacity = topOp.toFixed(3); sTop = topOp; }
+  if (dof !== sDof){ col.classList.toggle('dof', dof); sDof = dof; }
+  if (blur !== sBlur){ col.style.filter = blur ? 'blur(' + blur + 'px)' : 'none'; sBlur = blur; }
+  if (colOp !== sColOp){ col.style.setProperty('--co', colOp.toFixed(3)); sColOp = colOp; }
+  if (ctxOp !== sCtx){
+    ctx.style.opacity = ctxOp.toFixed(3);
+    ctx.classList.toggle('on', ctxOp > .02);
+    sCtx = ctxOp;
+  }
+}
+
+function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+function easeInOut(p){ p = clamp(p); return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; }
+function easeOut(p){ p = clamp(p); return 1 - Math.pow(1 - p, 3); }
+
+/* The story does not track the scrollbar exactly — it eases toward it. A hard flick
+   on a trackpad can throw the raw position a whole beat forward; following it with a
+   spring turns that into a glide instead of a jump. */
+let uRaw = 0, uShown = 0, animRAF = 0, primed = false;
+
+function readScroll(){
+  const rect = film.getBoundingClientRect();
+  const y = Math.min(Math.max(-rect.top, 0), Math.max(0, FILM_H - VH));
+  uRaw = y / UNIT;
+  if (!primed){ uShown = uRaw; primed = true; }
+}
+function tick(){
+  animRAF = 0;
+  const d = uRaw - uShown;
+  if (Math.abs(d) < 0.0006){ uShown = uRaw; frame(uShown); return; }
+  /* a jump of several beats (rail click, deep link) is caught up at once */
+  uShown += Math.abs(d) > 2.5 ? d : d * 0.17;
+  frame(uShown);
+  animRAF = requestAnimationFrame(tick);
+}
+function onScroll(){
+  if (inDoc){ docScroll(); return; }
+  readScroll(); if (!animRAF) animRAF = requestAnimationFrame(tick);
+}
+addEventListener('scroll', onScroll, {passive:true});
+
+let rt = 0;
+addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => {
+    layout(); drawMap(); cur = -1; primed = false;
+    sWarp = sTop = sCtx = sShift = sBlur = sColOp = sMy = -1; sDof = null;
+    readScroll(); frame(uShown);
+  }, 120);
+});
+
+/* ---------- navigation ---------- */
+/* Travelling to another change plays the journey — the run-up flies past and the
+   marker slides down the map — rather than cutting straight there. */
+let tweenRAF = 0;
+function stopTween(){ if (tweenRAF){ cancelAnimationFrame(tweenRAF); tweenRAF = 0; } }
+function tweenScroll(targetY){
+  stopTween();
+  const startY = scrollY, d = targetY - startY;
+  if (Math.abs(d) < 2){ scrollTo(0, targetY); return; }
+  const dur = Math.max(1000, Math.min(3400, Math.abs(d) * 0.85));
+  const t0 = performance.now();
+  (function step(now){
+    const t = Math.min(1, (now - t0) / dur);
+    const e = t * t * t * (t * (t * 6 - 15) + 10);      /* smootherstep */
+    scrollTo(0, Math.round(startY + d * e));
+    tweenRAF = t < 1 ? requestAnimationFrame(step) : 0;
+  })(t0);
+}
+function goTo(i, beat, instant){
+  kTarget = null;
+  const u = START[i] + SEG[i].w + (beat === undefined ? 0.1 : beat);
+  const y = film.offsetTop + u * UNIT;
+  if (instant){ stopTween(); scrollTo(0, y); readScroll(); uShown = uRaw; frame(uShown); }
+  else tweenScroll(y);
+}
+function step(dir){
+  if (inDoc) return docStep(dir);
+  goTo(Math.min(N - 1, Math.max(0, cur + dir)), 0.1);
+}
+$('#bnext').onclick = () => step(1);
+$('#bprev').onclick = () => step(-1);
+$('#btop').onclick  = () => { stopTween(); kTarget = null; scrollTo({top:0, behavior:'smooth'}); };
+$('#bbot').onclick  = () => { stopTween(); kTarget = null;
+  scrollTo({top: document.documentElement.scrollHeight, behavior:'smooth'}); };
+/* Up / down scroll the story by a readable step and keep gliding while the key is
+   held: repeats add to a target the page eases toward, instead of jerking per press. */
+let kTarget = null, kRAF = 0;
+function nudge(dir, mult){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const base = kTarget === null ? scrollY : kTarget;
+  kTarget = Math.max(0, Math.min(max, base + dir * UNIT * (mult || 0.32)));
+  if (!kRAF) kRAF = requestAnimationFrame(kStep);
+}
+function kStep(){
+  const d = kTarget - scrollY;
+  if (Math.abs(d) < 0.6){ scrollTo(0, kTarget); kTarget = null; kRAF = 0; return; }
+  scrollTo(0, scrollY + d * 0.17);
+  kRAF = requestAnimationFrame(kStep);
+}
+addEventListener('wheel', () => { kTarget = null; stopTween(); }, {passive:true});
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  switch (e.key){
+    case 'ArrowDown':  stopTween(); nudge(1);  e.preventDefault(); break;
+    case 'ArrowUp':    stopTween(); nudge(-1); e.preventDefault(); break;
+    case 'PageDown': case ' ':
+                       nudge(1, 1);     e.preventDefault(); break;
+    case 'PageUp':     nudge(-1, 1);    e.preventDefault(); break;
+    case 'ArrowRight': case 'j':
+      goTo(Math.min(N - 1, cur + 1), 0.1); e.preventDefault(); break;
+    case 'ArrowLeft':  case 'k':
+      goTo(Math.max(0, cur - 1), 0.1);     e.preventDefault(); break;
+  }
+});
+
+/* ---------- outro ---------- */
+const byN = {}; CH.forEach((c, i) => byN[c.n] = i);
+
+$('#themes').innerHTML = DATA.themes.map(t =>
+  '<div class="theme" style="--tc:' + t.color + '"><h3>' + esc(t.name) + '</h3><p>' + esc(t.desc) + '</p>' +
+  '<div class="tags">' + t.items.map(n => '<b data-go="' + byN[n] + '">nr. ' + n + '</b>').join('') +
+  '</div></div>').join('');
+
+$('#obslist').innerHTML = DATA.observations.map(o => {
+  const m = o.match(/^(\d+)\.\s*([\s\S]*)$/);
+  return '<div class="ob"><i>' + m[1] + '</i><p>' + esc(m[2]) + '</p></div>';
+}).join('');
+
+$('#idxbody').innerHTML = CH.map((c, i) =>
+  '<tr data-go="' + i + '"><td class="n">' + c.n + '</td>' +
+  '<td class="k"><span class="kp ' + c.kind + '">' + KIND_RO[c.kind] + '</span></td>' +
+  '<td class="w">' + esc(c.where) + '</td>' +
+  '<td class="d">' + esc(c.proposed.slice(0, 190) + (c.proposed.length > 190 ? '…' : '')) + '</td></tr>').join('');
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go]');
+  if (!el) return;
+  const i = +el.dataset.go;
+  if (inDoc){ setView(false); goTo(i, 1.2, true); }
+  else goTo(i, 1.2);
+});
+
+/* ---------- the plain document view ----------
+   The whole contract on one page with every edit already applied, for reading rather
+   than for being walked through. Built once, on first open. */
+const docview = $('#docview'), doccol = $('#doccol'), vt = $('#vt');
+let docBuilt = false, storyY = 0, inDoc = false, docIndex = [], _stops = null;
+
+function buildDoc(){
+  const strikeAt = new Map();   /* paragraph -> change struck in place            */
+  const rlAt = new Map();       /* first touched paragraph -> inline redline      */
+  const skip = new Set();       /* paragraphs swallowed by a redline block        */
+  const insAt = new Map();      /* anchor paragraph -> blocks to append after it  */
+  const orphans = [];           /* anexa nr. 1 — no text in this document         */
+
+  CH.forEach((c, i) => {
+    if (c.a0 < 0){ orphans.push({c, i}); return; }
+    const rl = (c.kind === 'mod' || c.kind === 'cut') ? redline(c) : null;
+    if (rl){
+      rlAt.set(c.hi[0], {c, i, rl});
+      c.hi.forEach(h => skip.add(h));
+      return;
+    }
+    if (c.kind !== 'add') c.hi.forEach(h => { if (!strikeAt.has(h)) strikeAt.set(h, {c, i}); });
+    const anchor = c.hi.length ? c.hi[c.hi.length - 1] : c.a1 - 1;
+    if (!insAt.has(anchor)) insAt.set(anchor, []);
+    insAt.get(anchor).push({c, i});
+  });
+
+  const tag = (c, i) => '<b class="chgtag" data-go="' + i + '">nr. ' + c.n + '</b>';
+  const noted = new Set();
+  const wrap = (c, i, inner) => {
+    let note = '';
+    if (!noted.has(i) && c.nota){
+      noted.add(i);
+      note = '<aside class="docnote"><span class="dlab">Nota de fundamentare</span>' +
+             esc(c.nota) + '</aside>';
+    }
+    return '<div class="chgwrap">' + note + inner + '</div>';
+  };
+  const insBlock = (c, i) => {
+    const label = c.kind === 'cut' ? 'Motivul eliminării'
+                : (c.kind === 'add' ? 'Text nou' : 'Text nou, în locul celui barat');
+    return wrap(c, i, '<div class="ins' + (c.kind === 'cut' ? ' isCut' : '') + '">' +
+      '<div class="insclip"><div class="insin blk on">' +
+        tag(c, i) +
+        '<span class="lab"><b class="sig">' + (c.kind === 'cut' ? '–' : '+') + '</b>' + label + '</span>' +
+        '<p>' + pretty(c.proposed).replace(/\n/g, '<br>') + '</p>' +
+      '</div></div></div>');
+  };
+
+  let html = '';
+  if (orphans.length){
+    html += '<p class="cap">Anexa nr. 1 — pachetele de servicii medicale</p>';
+    orphans.forEach(({c, i}) => {
+      html += '<p class="art">' + esc(c.where) + '</p>';
+      html += '<p>' + pretty(c.current) + '</p>' + insBlock(c, i);
+    });
+    html += '<p class="cap">Anexa nr. 2 — Contractul-cadru</p>';
+  }
+
+  for (let k = 0; k < P.length; k++){
+    const rl = rlAt.get(k);
+    if (rl){
+      const lit = rl.c.kind === 'cut' ? 'lit' : 'litm';
+      html += wrap(rl.c, rl.i,
+              '<p class="tgt blk ' + lit + '">' + tag(rl.c, rl.i) +
+              '<span class="tlab"><b class="sig">±</b>' +
+              (rl.c.kind === 'cut' ? 'Text eliminat' : 'Text modificat') + '</span>' +
+              '<span class="rl">' + rl.rl + '</span></p>');
+    } else if (!skip.has(k)){
+      const st = strikeAt.get(k);
+      if (st){
+        html += wrap(st.c, st.i,
+                '<p class="tgt blk lit cutting">' + tag(st.c, st.i) +
+                '<span class="tlab"><b class="sig">–</b>Text barat</span>' +
+                '<span class="strike">' + pretty(P[k]) + '</span></p>');
+      } else {
+        html += (k % 12 === 0) ? line(k).replace(/^<p/, '<p data-p="' + k + '"') : line(k);
+      }
+    }
+    const ins = insAt.get(k);
+    if (ins) ins.forEach(({c, i}) => { html += insBlock(c, i); });
+  }
+  doccol.innerHTML = html;
+
+  /* the strike rules need the same font metrics the story uses */
+  const probe = doccol.querySelector('.strike, .rl');
+  if (probe){
+    const g = strikeGeometry(probe);
+    doccol.querySelectorAll('.tgt').forEach(e => {
+      e.style.setProperty('--lh', g.lh + 'px');
+      e.style.setProperty('--sy', g.sy + 'px');
+    });
+  }
+  /* offsets of the sampled paragraphs, for the minimap marker and its clicks */
+  docIndex = [...doccol.querySelectorAll('[data-p]')]
+    .map(e => [e.offsetTop, +e.dataset.p]);
+  _stops = null;
+  docBuilt = true;
+}
+
+/* one stop per change, in document order */
+function docStops(){
+  if (_stops) return _stops;
+  const seen = new Set(); _stops = [];
+  doccol.querySelectorAll('.chgtag').forEach(t => {
+    const i = +t.dataset.go;
+    if (seen.has(i)) return;
+    seen.add(i);
+    _stops.push({i, el: t.closest('.chgwrap') || t.parentElement});
+  });
+  _stops.sort((a, b) => a.el.offsetTop - b.el.offsetTop);
+  return _stops;
+}
+function docStep(dir){
+  const st = docStops(); if (!st.length) return;
+  const y = scrollY + VH * 0.28;
+  let k = st.findIndex(o => o.el.offsetTop > y + 4);
+  if (dir > 0) k = k < 0 ? st.length - 1 : k;
+  else {
+    const before = st.filter(o => o.el.offsetTop < y - 4);
+    k = before.length ? st.indexOf(before[before.length - 1]) : 0;
+  }
+  scrollTo({top: Math.max(0, st[k].el.offsetTop - VH * 0.22), behavior:'smooth'});
+}
+
+/* keep the minimap marker in step while reading the document */
+function docScroll(){
+  if (!docIndex.length) return;
+  const y = scrollY + VH * 0.3;
+  let lo = 0, hi = docIndex.length - 1;
+  while (lo < hi){ const mid = (lo + hi + 1) >> 1; docIndex[mid][0] <= y ? lo = mid : hi = mid - 1; }
+  const my = Math.round(docIndex[lo][1] / P.length * MAPH);
+  if (my !== sMy){ mapcur.style.setProperty('--my', my + 'px'); sMy = my; }
+  hudbar.style.setProperty('--prog',
+    Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - VH)).toFixed(4));
+  const st = docStops();
+  if (st.length){
+    let n = 0;
+    for (let k = 0; k < st.length; k++) if (st[k].el.offsetTop <= scrollY + VH * 0.32) n = k + 1;
+    spos.textContent = n ? CH[st[n - 1].i].n + ' / ' + N : '– / ' + N;
+  }
+}
+
+function setView(doc){
+  inDoc = doc;
+  if (doc){
+    storyY = scrollY;
+    if (!docBuilt) buildDoc();
+    document.querySelectorAll('.wrap, #film').forEach(e => e.style.display = 'none');
+    docview.classList.add('on');
+    skipbar.classList.add('on'); rail.classList.add('on');
+    vt.textContent = 'Înapoi la poveste';
+    scrollTo(0, 0); docScroll();
+  } else {
+    document.querySelectorAll('.wrap, #film').forEach(e => e.style.display = '');
+    docview.classList.remove('on');
+    vt.textContent = 'Document integral';
+    scrollTo(0, storyY);
+    primed = false; cur = -1;
+    readScroll(); frame(uShown);
+  }
+}
+vt.onclick = () => setView(!inDoc);
+
+/* deep link: #m38 opens modification 38, #m38b2 opens it at the second beat */
+function fromHash(){
+  const m = /^#m(\d+)(?:b([0-3]))?$/.exec(location.hash);
+  if (!m) return false;
+  const i = byN[+m[1]];
+  if (i === undefined) return false;
+  const b = m[2] === undefined ? 0.55 : (+m[2] === 0 ? -0.5 : +m[2] - 0.35);
+  goTo(i, b, true);
+  return true;
+}
+
+readScroll(); frame(uShown);
+fromHash();
+addEventListener('hashchange', fromHash);
+
+/* ?debug lets a harness step the engine without waiting on rAF */
+if (location.search.indexOf('debug') >= 0){
+  window.__frame = frame;
+  window.__state = () => ({uRaw, uShown, cur, UNIT});
+}
+})();
+</script>
+</body>
+</html>
